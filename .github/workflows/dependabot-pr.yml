@@ -1,6 +1,13 @@
 name: "Auto-merge Dependabot PRs if Vercel build and tests pass"
 
-on: pull_request
+on:
+  # Only start on files Dependabot updates (npm and GitHub Actions), so normal
+  # content PRs don't start a run that GitHub then marks as failed.
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
 
 permissions:
   contents: write
