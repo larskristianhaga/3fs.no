@@ -102,12 +102,20 @@ const {brand} = colors
 
             startAnalytics()
 
-            // Links mark the event they report with data-capture, so no page needs its own click handler
+            // Links mark the event they report with data-capture, so no page needs its own click handler.
+            // Phone and email links report themselves even without it, since they are the main way customers get in touch.
             document.addEventListener('click', (event) => {
-                const element = (event.target as Element).closest<HTMLElement>('[data-capture]')
-                if (!element) return
-                const placement = element.dataset.capturePlacement
-                capture(element.dataset.capture!, placement ? {placement} : undefined)
+                const target = event.target as Element
+                const element = target.closest<HTMLElement>('[data-capture]')
+                if (element) {
+                    const placement = element.dataset.capturePlacement
+                    capture(element.dataset.capture!, placement ? {placement} : undefined)
+                    return
+                }
+                const link = target.closest<HTMLAnchorElement>('a[href^="tel:"], a[href^="mailto:"]')
+                if (link) {
+                    capture(link.protocol === 'tel:' ? 'contact_phone_clicked' : 'contact_email_clicked')
+                }
             })
         </script>
     </body>

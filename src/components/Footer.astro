@@ -22,10 +22,10 @@ const link = cn('transition-colors', brand.text.mist, brand.hover.text.cream)
 
             <div class="flex flex-col gap-1.5">
                 <span class={heading}>{siteText.footer.contactSection.title}</span>
-                <a href={`tel:${companyInfo.contact.phone.href}`} data-capture="contact_phone_clicked" class={link}>
+                <a href={`tel:${companyInfo.contact.phone.href}`} data-capture="contact_phone_clicked" data-capture-placement="footer" class={link}>
                     {companyInfo.contact.phone.display}
                 </a>
-                <a href={`mailto:${companyInfo.contact.email}`} data-capture="contact_email_clicked" class={link}>
+                <a href={`mailto:${companyInfo.contact.email}`} data-capture="contact_email_clicked" data-capture-placement="footer" class={link}>
                     {companyInfo.contact.email}
                 </a>
             </div>

@@ -74,6 +74,7 @@ npm start                # Run the production server (node dist/server/entry.mjs
 | `/[area]` | `src/pages/[area].astro` | Per-service-area SEO landing pages, generated from `siteText.locations.areas` via `getStaticPaths()` |
 | `/robots.txt`, `/sitemap.xml`, `/llms.txt` | `robots.txt.ts`, `sitemap.xml.ts`, `llms.txt.ts` | Generated routes (`llms.txt` is rendered per request so it can send `X-Robots-Tag: noindex`) |
 | `/api/contact` | `src/pages/api/contact.ts` | POST endpoint for contact form submissions |
+| `/ingest/*` | `src/pages/ingest/[...path].ts` | Proxy for PostHog (on-demand), so ad blockers don't drop analytics |
 
 ### Key Components & Patterns
 
@@ -85,7 +86,7 @@ npm start                # Run the production server (node dist/server/entry.mjs
 
 **Images**: photos live in `src/assets/images/` and are referred to by their old public path (`/images/tjenester/trefelling.jpg`). Resolve them with `imageFor(path)` from `src/lib/images.ts` and render with Astro's `<Image>` (resized to WebP at build time, with `widths` + `sizes`). The React islands cannot use `<Image>`: pass them URLs optimised with `getImage()` from the page (see the home page and `ServicesShowcase`).
 
-**Analytics clicks**: put `data-capture="event_name"` (and optionally `data-capture-placement="…"`) on a link; the listener in `BaseLayout.astro` reports it to PostHog. Never `import posthog from 'posthog-js'`; use `capture()` from `src/lib/analytics.ts`, which loads PostHog on demand after the page is idle.
+**Analytics clicks**: put `data-capture="event_name"` (and optionally `data-capture-placement="…"`) on a link; the listener in `BaseLayout.astro` reports it to PostHog. Any `tel:` or `mailto:` link without it is still reported as `contact_phone_clicked` / `contact_email_clicked`. PostHog's "Kontakt" action combines these with `lead_submitted` and `contact_form_submitted`. posthog-js talks to `/ingest` on our own domain (`src/pages/ingest/[...path].ts` forwards to `PUBLIC_POSTHOG_HOST`, and `/ingest/static/*` to its assets host), so ad blockers don't drop events. Never `import posthog from 'posthog-js'`; use `capture()` from `src/lib/analytics.ts`, which loads PostHog on demand after the page is idle.
 
 **Contact Form** (`src/components/ContactForm.tsx`):
 - Client-side form with file upload support
@@ -200,7 +201,7 @@ The contact form endpoint sends to `Rs3felling@gmail.com` (the `to` field in `sr
 
 ## CI
 
-- **The site runs on `https://www.3fs.no`**, served by Vercel (DNS at Gigahost); `3fs.no` redirects to `www`, as the old Wix site did. The old Wix site is gone, and `3fs.vercel.app` is no longer the canonical address. Two variables hold the address:
+- **The site runs on `https://www.3fs.no`**, served by Vercel (DNS at Gigahost); `3fs.no` redirects to `www`, as the old Wix site did; `vercel.json` also redirects `3fs.vercel.app` there. The old Wix site is gone, and `3fs.vercel.app` is no longer the canonical address. Two variables hold the address:
   - **`PUBLIC_BASE_URL`** (build-time environment variable) is the site's own address. `companyInfo.website` in `src/config/company.ts` reads it (default `https://www.3fs.no`) and `astro.config.mjs` uses it as `site`. The app uses it for canonical URLs, metadata, sitemap, robots, llms.txt and JSON-LD. Never hardcode a domain in app code.
   - **`SITE_URL`** (GitHub Actions repository variable) is the host the live checks (uptime, link checker, SEO audit) run against. It should be `https://www.3fs.no`.
 - A weekly **uptime check** requests every sitemap page (rewritten to `SITE_URL`) and the contact email health endpoint (`.github/workflows/uptime-check.yml`).

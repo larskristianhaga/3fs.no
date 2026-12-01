@@ -15,7 +15,10 @@ export function loadPostHog(): Promise<PostHog> | null {
 
     client ??= import('posthog-js').then(({default: posthog}) => {
         posthog.init(projectToken, {
-            api_host: host,
+            // Sent through our own domain (src/pages/ingest/[...path].ts) so ad blockers don't drop events
+            api_host: '/ingest',
+            // Links into the PostHog app (e.g. the toolbar) still go to PostHog itself
+            ui_host: host.replace('.i.posthog.com', '.posthog.com'),
             defaults: '2026-01-30',
             // No cookies/localStorage, so no consent banner is needed under ekomloven § 3-15
             cookieless_mode: 'always',
