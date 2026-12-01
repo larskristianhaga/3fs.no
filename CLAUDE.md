@@ -93,6 +93,7 @@ npm start                # Run the production server (node dist/server/entry.mjs
 - Downscales images in the browser (max 1600px JPEG) and converts them to base64 before sending; total upload capped at 3 MB
 - Includes a hidden `website` honeypot field for spam bots
 - Submits to `/api/contact` endpoint
+- Reports a funnel to PostHog: `contact_form_started` (first field touched), `contact_form_failed` (`reason`: `validation` with the field names, `attachments_too_large`, `server` with the status, or `network`) and `contact_form_submitted`; the server also sends `lead_submitted`. Never send what the customer typed
 - Shows success/error messages from `siteText.contact.form`
 
 **Email System** (`src/pages/api/contact.ts`):

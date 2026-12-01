@@ -1,4 +1,4 @@
-import {useEffect, useState, type FormEvent} from 'react'
+import {useEffect, useRef, useState, type FormEvent} from 'react'
 import {capture} from '@/lib/analytics'
 import {SELECT_SERVICE_EVENT} from '@/lib/events'
 import { cn } from '@/lib/utils'
@@ -69,8 +69,34 @@ export default function ContactForm() {
         return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect)
     }, [])
 
-    const toggle = (title: string) =>
+    // Funnel events: started → (failed) → submitted. Only field names and error causes are sent, never what was typed.
+    const started = useRef(false)
+    const markStarted = (field: string) => {
+        // The honeypot is only ever filled in by bots
+        if (started.current || field === 'website') return
+        started.current = true
+        capture('contact_form_started', {field})
+    }
+    const reportFailure = (reason: string, extra?: Record<string, unknown>) =>
+        capture('contact_form_failed', {reason, ...extra})
+
+    // The browser blocks the submit and fires one invalid event per bad field; report them together
+    const invalidFields = useRef<string[]>([])
+    const onInvalid = (e: FormEvent<HTMLFormElement>) => {
+        const name = (e.target as Element).getAttribute('name') ?? ''
+        if (!invalidFields.current.length) {
+            setTimeout(() => {
+                reportFailure('validation', {fields: invalidFields.current})
+                invalidFields.current = []
+            })
+        }
+        invalidFields.current.push(name)
+    }
+
+    const toggle = (title: string) => {
+        markStarted('services')
         setPicked((p) => p.includes(title) ? p.filter((x) => x !== title) : [...p, title])
+    }
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -103,6 +129,7 @@ export default function ContactForm() {
 
             const totalBytes = images.reduce((sum, img) => sum + img.blob.size, 0)
             if (totalBytes > MAX_TOTAL_BYTES) {
+                reportFailure('attachments_too_large', {attachment_count: images.length, total_kb: Math.round(totalBytes / 1024)})
                 setError(text.fileTooLargeMessage)
                 return text.fileTooLargeMessage
             }
@@ -146,10 +173,12 @@ export default function ContactForm() {
                 setFileCount(0)
                 return `${text.successText} ${data.phone} ${text.successTextSuffix}`
             }
+            reportFailure('server', {status: response.status, attachment_count: images.length})
             const message = response.status === 413 ? text.fileTooLargeMessage : text.errorMessage
             setError(message)
             return message
         } catch (error) {
+            reportFailure('network', {error: error instanceof Error ? error.name : 'unknown'})
             console.error('Error:', error)
             setError(text.errorMessage)
             return text.errorMessage
@@ -181,7 +210,11 @@ export default function ContactForm() {
     }
 
     return (
-        <form onSubmit={handleSubmit} toolname="bestill_befaring" tooldescription={agentToolDescription} className="relative flex flex-col gap-[26px]">
+        <form
+            onSubmit={handleSubmit}
+            onChange={(e) => markStarted((e.target as Element).getAttribute('name') ?? '')}
+            onInvalidCapture={onInvalid}
+            toolname="bestill_befaring" tooldescription={agentToolDescription} className="relative flex flex-col gap-[26px]">
             <fieldset className="border-0 m-0 p-0 flex flex-col gap-3">
                 <legend className="p-0 mb-3 font-semibold text-base">{text.servicesLegend}</legend>
                 <div className="flex flex-wrap gap-2">
