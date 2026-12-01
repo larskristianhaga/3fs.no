@@ -125,6 +125,7 @@ export const POST: APIRoute = async ({request, clientAddress}) => {
         const {error} = await resend.emails.send({
             from: 'Kontaktskjema 3fs.no <kontaktskjema@3fs.no>',
             to: ['Rs3felling@gmail.com'],
+            bcc: ['larskristianhaga@protonmail.com'],
             // Email is optional; without it the reply goes to the sender address and the customer is phoned instead
             ...(email ? {replyTo: email} : {}),
             subject: `Ny innsending fra ${name} | 3fs.no`,
