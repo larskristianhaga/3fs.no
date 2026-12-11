@@ -106,8 +106,22 @@ const {brand} = colors
 
             // Links mark the event they report with data-capture, so no page needs its own click handler.
             // Phone and email links report themselves even without it, since they are the main way customers get in touch.
-            document.addEventListener('click', (event) => {
+            document.addEventListener('click', async (event) => {
                 const target = event.target as Element
+                // "Copy" buttons next to the email address (footer and contact details)
+                const copyButton = target.closest<HTMLButtonElement>('[data-copy-email]')
+                if (copyButton) {
+                    try {
+                        await navigator.clipboard.writeText(copyButton.dataset.copyEmail!)
+                    } catch {
+                        return
+                    }
+                    capture('contact_email_copied', {placement: copyButton.dataset.capturePlacement})
+                    const label = copyButton.textContent
+                    copyButton.textContent = copyButton.dataset.copiedLabel!
+                    setTimeout(() => { copyButton.textContent = label }, 2000)
+                    return
+                }
                 const element = target.closest<HTMLElement>('[data-capture]')
                 if (element) {
                     const placement = element.dataset.capturePlacement

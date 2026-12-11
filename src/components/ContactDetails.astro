@@ -26,6 +26,7 @@ const {brand} = colors
                 type="button"
                 data-copy-email={companyInfo.contact.email}
                 data-copied-label={booking.emailCopied}
+                data-capture-placement="contact_details"
                 class={cn('px-3 py-1 rounded-full border-[1.5px] text-sm font-medium transition-colors', brand.border.field, brand.text.ink, brand.hover.background.ink, brand.hover.text.cream, brand.focus.outline)}
             >
                 {booking.copyEmail}
@@ -37,21 +38,3 @@ const {brand} = colors
         <span>{companyInfo.address.street}, {companyInfo.address.postalCode} {companyInfo.address.locality}</span>
     </div>
 </div>
-
-<script>
-    import {capture} from '@/lib/analytics'
-
-    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((button) => {
-        const label = button.textContent
-        button.addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(button.dataset.copyEmail!)
-            } catch {
-                return
-            }
-            capture('contact_email_copied', {placement: 'contact_details'})
-            button.textContent = button.dataset.copiedLabel!
-            setTimeout(() => { button.textContent = label }, 2000)
-        })
-    })
-</script>
