@@ -187,6 +187,8 @@ export const siteText = {
             description: 'Send noen linjer og gjerne et bilde. Vi tar kontakt for å avtale en uforpliktende befaring, og du får fastpris.',
             phoneLabel: 'Telefon',
             emailLabel: 'E-post',
+            copyEmail: 'Kopier',
+            emailCopied: 'Kopiert!',
             locationLabel: 'Adresse',
         },
     },

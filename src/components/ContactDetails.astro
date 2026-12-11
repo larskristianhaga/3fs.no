@@ -17,12 +17,41 @@ const {brand} = colors
     </div>
     <div class="flex flex-col gap-0.5">
         <span class={styles.muted}>{booking.emailLabel}</span>
-        <a href={`mailto:${companyInfo.contact.email}`} data-capture="contact_email_clicked" data-capture-placement="contact_details" class={cn('underline underline-offset-[3px]', brand.hover.text.emberDark)}>
-            {companyInfo.contact.email}
-        </a>
+        <div class="flex items-center gap-3 flex-wrap">
+            <a href={`mailto:${companyInfo.contact.email}`} data-capture="contact_email_clicked" data-capture-placement="contact_details" class={cn('underline underline-offset-[3px]', brand.hover.text.emberDark)}>
+                {companyInfo.contact.email}
+            </a>
+            {/* A mailto: link does nothing on a computer without a mail program, so offer a copy as well */}
+            <button
+                type="button"
+                data-copy-email={companyInfo.contact.email}
+                data-copied-label={booking.emailCopied}
+                class={cn('px-3 py-1 rounded-full border-[1.5px] text-sm font-medium transition-colors', brand.border.field, brand.text.ink, brand.hover.background.ink, brand.hover.text.cream, brand.focus.outline)}
+            >
+                {booking.copyEmail}
+            </button>
+        </div>
     </div>
     <div class="flex flex-col gap-0.5">
         <span class={styles.muted}>{booking.locationLabel}</span>
         <span>{companyInfo.address.street}, {companyInfo.address.postalCode} {companyInfo.address.locality}</span>
     </div>
 </div>
+
+<script>
+    import {capture} from '@/lib/analytics'
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((button) => {
+        const label = button.textContent
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(button.dataset.copyEmail!)
+            } catch {
+                return
+            }
+            capture('contact_email_copied', {placement: 'contact_details'})
+            button.textContent = button.dataset.copiedLabel!
+            setTimeout(() => { button.textContent = label }, 2000)
+        })
+    })
+</script>
