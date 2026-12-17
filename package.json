@@ -17,10 +17,10 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "clsx": "^2.1.1",
-    "posthog-js": "^1.458.0",
+    "posthog-js": "^1.458.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "resend": "6.43.0",
+    "resend": "6.43.1",
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.4"
