@@ -1,5 +1,6 @@
 import type {APIRoute} from 'astro'
 import {Resend} from 'resend'
+import {scoreSubmission} from '@/lib/spam'
 
 export const prerender = false
 
@@ -43,7 +44,7 @@ function asTrimmedString(value: unknown, maxLength: number) {
 
 // Records a lead in PostHog from the server, so ad blockers can't hide it. No personal data is sent.
 // Awaited (with a timeout) because serverless hosts may stop the process once the response is sent.
-async function captureLead(attachmentCount: number) {
+async function captureLead(attachmentCount: number, suspectedSpam: boolean) {
     const token = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN
     const host = import.meta.env.PUBLIC_POSTHOG_HOST
     if (!token || !host) return
@@ -55,7 +56,7 @@ async function captureLead(attachmentCount: number) {
                 api_key: token,
                 event: 'lead_submitted',
                 distinct_id: 'contact-form',
-                properties: {attachment_count: attachmentCount, $process_person_profile: false},
+                properties: {attachment_count: attachmentCount, suspected_spam: suspectedSpam, $process_person_profile: false},
             }),
             signal: AbortSignal.timeout(2000),
         })
@@ -122,14 +123,21 @@ export const POST: APIRoute = async ({request, clientAddress}) => {
             }
         }
 
+        // Sales pitches are tagged, not dropped, so a real customer is never lost to a false positive
+        const spam = scoreSubmission({phone, postCodeAndLocation, message})
+
         const {error} = await resend.emails.send({
             from: 'Kontaktskjema 3fs.no <kontaktskjema@3fs.no>',
             to: ['Rs3felling@gmail.com'],
             bcc: ['larskristianhaga@protonmail.com'],
             // Email is optional; without it the reply goes to the sender address and the customer is phoned instead
             ...(email ? {replyTo: email} : {}),
-            subject: `Ny innsending fra ${name} | 3fs.no`,
-            html: `
+            subject: `${spam.suspected ? '[Mulig reklame] ' : ''}Ny innsending fra ${name} | 3fs.no`,
+            html: `${spam.suspected ? `
+        <div style="background-color: #fef3c7; padding: 12px 20px; border-radius: 8px;">
+          <p><strong>Merket som mulig reklame:</strong> ${escapeHtml(spam.reasons.join(', '))}</p>
+        </div>
+` : ''}
         <div style="background-color: #f3f4f6; padding: 20px; border-radius: 8px;">
           <h3>Kontaktinformasjon</h3>
           <p><strong>Navn:</strong> ${escapeHtml(name)}</p>
@@ -152,9 +160,9 @@ export const POST: APIRoute = async ({request, clientAddress}) => {
             throw new Error(`Resend error: ${error.message}`)
         }
 
-        await captureLead(attachments.length)
+        await captureLead(attachments.length, spam.suspected)
 
-        console.info(`Contact email delivered (${attachments.length} attachments)`)
+        console.info(`Contact email delivered (${attachments.length} attachments, spam score ${spam.score})`)
         return json({success: true})
     } catch (error) {
         console.error('Error sending email:', error)

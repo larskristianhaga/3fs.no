@@ -102,6 +102,7 @@ npm start                # Run the production server (node dist/server/entry.mjs
 - Supports file attachments
 - Validates required fields, HTML-escapes all user input in the email template, sets `replyTo` to the customer's email when given (email is optional; name, phone, postcode and message are required), and applies a simple per-process rate limit
 - Sends from `kontaktskjema@3fs.no` (display name "Kontaktskjema 3fs.no"; 3fs.no is verified in Resend) to `Rs3felling@gmail.com`
+- Tags sales pitches (web design, SEO, automation offers) instead of dropping them: `scoreSubmission()` in `src/lib/spam.ts` gives a point each for a link, English text, sales phrases (max 2), a non-Norwegian phone number and a missing 4-digit postcode. At 3 points or more the subject gets `[Mulig reklame]`, the email shows the reasons, and `lead_submitted` carries `suspected_spam: true`. A Gmail filter on the subject moves them aside. These get past the honeypot because people or AI agents fill in the form
 - `/api/contact/health` sends a test email to Resend's test inbox; the weekly uptime workflow calls it
 
 ### Styling & Design System
