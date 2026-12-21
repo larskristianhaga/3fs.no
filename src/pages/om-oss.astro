@@ -1,4 +1,5 @@
 ---
+import HeroActions from '@/components/HeroActions.astro'
 import {Image} from 'astro:assets'
 import Eyebrow from '@/components/Eyebrow.astro'
 import {colors} from '@/config/colors'
@@ -38,6 +39,7 @@ const teamMembers = siteText.about.team.map((member, index) => ({
             <p class={cn('m-0 font-heading font-bold text-[22px] [font-stretch:80%]', brand.text.forest)}>
                 {siteText.home.about.tagline}
             </p>
+            <HeroActions placement="about_hero" />
         </div>
         <div class="relative aspect-[4/3]">
             <Image

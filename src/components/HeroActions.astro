@@ -1,0 +1,32 @@
+---
+import {companyInfo} from '@/config/company'
+import {siteText} from '@/content/text'
+import {styles} from '@/lib/styles'
+import {cn} from '@/lib/utils'
+
+interface Props {
+    // Reported to PostHog with the click, so we can see which page's buttons bring in leads
+    placement: string
+}
+
+// The two ways to get in touch, at the top of a page, so visitors don't have to scroll to the end to find them.
+// Phones already have a fixed call bar (Footer.astro), so the call button shows from the sm breakpoint up.
+// Anything in the slot (e.g. a text link) goes after the buttons.
+const {placement} = Astro.props
+---
+<div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+    <div class="flex flex-wrap gap-3">
+        <a href="/kontakt-oss" data-capture="contact_page_cta_clicked" data-capture-placement={placement} class={styles.primaryButton}>
+            {siteText.common.bookVisit}
+        </a>
+        <a
+            href={`tel:${companyInfo.contact.phone.href}`}
+            data-capture="contact_phone_clicked"
+            data-capture-placement={placement}
+            class={cn(styles.outlineButton, 'hidden sm:inline-flex')}
+        >
+            {siteText.header.callUs} {companyInfo.contact.phone.display}
+        </a>
+    </div>
+    <slot />
+</div>

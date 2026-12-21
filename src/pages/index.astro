@@ -43,7 +43,7 @@ const serviceImages = await Promise.all(
                 {home.hero.description}
             </p>
             <div class="flex gap-3 flex-wrap">
-                <a href="#befaring" class={primaryButton}>{home.hero.cta}</a>
+                <a href="#befaring" data-capture="contact_page_cta_clicked" data-capture-placement="home_hero" class={primaryButton}>{home.hero.cta}</a>
                 <a href="#tjenester" class={outlineButton}>
                     {home.hero.secondaryCta}
                 </a>

@@ -142,6 +142,8 @@ export default function ContactForm() {
                 postCodeAndLocation: formData.get('postCodeAndLocation'),
                 message: picked.length ? `${text.servicesPrefix}: ${summary}\n\n${description}` : description,
                 website: formData.get('website'),
+                // Lets the server's lead event join this visit in PostHog (see captureLead in api/contact.ts)
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
                 attachments: await Promise.all(
                     images.map(async (img) => ({
                         filename: img.filename,

@@ -1,4 +1,5 @@
 ---
+import HeroActions from '@/components/HeroActions.astro'
 import {Image} from 'astro:assets'
 import AreaLinks from '@/components/AreaLinks.astro'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema.astro'
@@ -34,7 +35,9 @@ const {brand} = colors
         <ServiceSchema serviceName={service.title} serviceDescription={service.description} />
     ))}
 
-    <PageHero title={siteText.services.title} intro={siteText.home.servicesSection.subtitle} />
+    <PageHero title={siteText.services.title} intro={siteText.home.servicesSection.subtitle}>
+        <HeroActions placement="services_hero" />
+    </PageHero>
 
     <section class={cn(styles.container, 'pb-20')}>
         <div class={cn('flex flex-col', styles.ruleTop)}>

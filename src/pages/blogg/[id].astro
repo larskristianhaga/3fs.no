@@ -1,4 +1,5 @@
 ---
+import HeroActions from '@/components/HeroActions.astro'
 import ArticleSchema from '@/components/ArticleSchema.astro'
 import BlogCard from '@/components/BlogCard.astro'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema.astro'
@@ -69,6 +70,7 @@ const relatedPosts = siteText.blog.posts
                     {post.title}
                 </h1>
                 <p class={styles.lead}>{post.excerpt}</p>
+                <HeroActions placement="article_hero" />
             </header>
 
             <div class={cn('pt-8 whitespace-pre-wrap text-[18px] leading-relaxed', styles.ruleTop, brand.text.inkSoft)}>

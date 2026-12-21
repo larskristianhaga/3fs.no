@@ -3,6 +3,12 @@
   "framework": "astro",
   "redirects": [
     {
+      "source": "/",
+      "has": [{"type": "host", "value": "3fs.vercel.app"}],
+      "destination": "https://www.3fs.no/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{"type": "host", "value": "3fs.vercel.app"}],
       "destination": "https://www.3fs.no/:path*",

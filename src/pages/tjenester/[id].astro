@@ -1,4 +1,5 @@
 ---
+import HeroActions from '@/components/HeroActions.astro'
 import {Image} from 'astro:assets'
 import AreaLinks from '@/components/AreaLinks.astro'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema.astro'
@@ -46,14 +47,11 @@ const name = service.title.toLowerCase()
     <FAQSchema questions={service.faq} />
 
     <PageHero title={service.title} intro={service.intro}>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href="/kontakt-oss" class={styles.primaryButton}>
-                {siteText.common.bookVisit}
-            </a>
+        <HeroActions placement="service_hero">
             <a href="/tjenester" class={styles.textLink}>
                 {text.allServicesLink}
             </a>
-        </div>
+        </HeroActions>
     </PageHero>
 
     <section class={cn(styles.container, 'pb-20')}>

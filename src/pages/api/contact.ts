@@ -42,27 +42,73 @@ function asTrimmedString(value: unknown, maxLength: number) {
     return typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
 }
 
+interface LeadContext {
+    attachmentCount: number
+    suspectedSpam: boolean
+    ip: string
+    userAgent: string | null
+    pageUrl: string
+    timezone: string
+}
+
 // Records a lead in PostHog from the server, so ad blockers can't hide it. No personal data is sent.
+// The site runs posthog-js in cookieless mode, where PostHog derives the visitor's anonymous ID and session from
+// the day, IP address, user agent and host. Sending the event the same way, with the visitor's address and browser,
+// gives it the same ID and session as their page views, so a lead can be traced to its channel and landing page.
+// PostHog drops the IP address and user agent after hashing them.
 // Awaited (with a timeout) because serverless hosts may stop the process once the response is sent.
-async function captureLead(attachmentCount: number, suspectedSpam: boolean) {
+async function captureLead({attachmentCount, suspectedSpam, ip, userAgent, pageUrl, timezone}: LeadContext) {
     const token = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN
     const host = import.meta.env.PUBLIC_POSTHOG_HOST
     if (!token || !host) return
+    const page = new URL(pageUrl)
+    const headers: Record<string, string> = {'Content-Type': 'application/json'}
+    if (ip !== 'unknown') headers['X-Forwarded-For'] = ip
+    if (userAgent) headers['User-Agent'] = userAgent
     try {
         await fetch(`${host.replace(/\/$/, '')}/capture/`, {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
+            headers,
             body: JSON.stringify({
                 api_key: token,
                 event: 'lead_submitted',
-                distinct_id: 'contact-form',
-                properties: {attachment_count: attachmentCount, suspected_spam: suspectedSpam, $process_person_profile: false},
+                distinct_id: '$posthog_cookieless',
+                properties: {
+                    attachment_count: attachmentCount,
+                    suspected_spam: suspectedSpam,
+                    $cookieless_mode: true,
+                    $raw_user_agent: userAgent ?? undefined,
+                    $host: page.host,
+                    $current_url: page.href,
+                    $pathname: page.pathname,
+                    $timezone: timezone,
+                    $lib: 'server',
+                    $process_person_profile: false,
+                },
             }),
             signal: AbortSignal.timeout(2000),
         })
     } catch (error) {
         console.warn('PostHog lead capture failed:', error)
     }
+}
+
+// The page the form was sent from, so the lead shares the host (part of the cookieless ID) of the visit
+function formPageUrl(request: Request) {
+    const own = new URL(request.url)
+    try {
+        const referer = new URL(request.headers.get('referer') ?? '')
+        if (referer.host === own.host) return referer.href
+    } catch {
+        // No or malformed Referer header
+    }
+    return new URL('/kontakt-oss', own).href
+}
+
+// An IANA zone name from the browser such as Europe/Oslo; PostHog uses it to tell which day the ID belongs to
+function asTimezone(value: unknown) {
+    const zone = asTrimmedString(value, 64)
+    return /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+)+$/.test(zone) ? zone : 'Europe/Oslo'
 }
 
 const json = (body: unknown, status = 200) => Response.json(body, {status})
@@ -160,7 +206,14 @@ export const POST: APIRoute = async ({request, clientAddress}) => {
             throw new Error(`Resend error: ${error.message}`)
         }
 
-        await captureLead(attachments.length, spam.suspected)
+        await captureLead({
+            attachmentCount: attachments.length,
+            suspectedSpam: spam.suspected,
+            ip,
+            userAgent: request.headers.get('user-agent'),
+            pageUrl: formPageUrl(request),
+            timezone: asTimezone(data.timezone),
+        })
 
         console.info(`Contact email delivered (${attachments.length} attachments, spam score ${spam.score})`)
         return json({success: true})

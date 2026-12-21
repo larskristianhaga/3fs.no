@@ -31,7 +31,7 @@ npm start                # Run the production server (node dist/server/entry.mjs
   - **`sitemap.xml.ts`**, **`robots.txt.ts`**, **`llms.txt.ts`** – generated routes
 - **`src/layouts/BaseLayout.astro`** – `<head>` (title, canonical, Open Graph, Twitter), JSON-LD, header, footer and the analytics click listener. Every page wraps itself in it
 - **`src/components/`**
-  - **`Eyebrow`, `PageHero`, `CtaBand`, `AreaLinks`, `ContactDetails`, `BlogCard`** (`.astro`) – shared design building blocks. Build every page from these and from `styles` in `src/lib/styles.ts`
+  - **`Eyebrow`, `PageHero`, `HeroActions`, `CtaBand`, `AreaLinks`, `ContactDetails`, `BlogCard`** (`.astro`) – shared design building blocks. Build every page from these and from `styles` in `src/lib/styles.ts`. Put `HeroActions` (befaring button and, from `sm` up, the call button) at the top of every page that sells something, so nobody has to scroll to the end to get in touch
   - **`Header.astro`** (the mobile menu is a native `<dialog>` with a small script), **`Footer.astro`** (also renders the phone-only call bar)
   - **`*Schema.astro`**, **`StructuredData.astro`** – JSON-LD injectors
   - **`ContactForm.tsx`**, **`ServicesShowcase.tsx`** – the only React components; they are hydrated islands (`client:visible`)
@@ -86,7 +86,7 @@ npm start                # Run the production server (node dist/server/entry.mjs
 
 **Images**: photos live in `src/assets/images/` and are referred to by their old public path (`/images/tjenester/trefelling.jpg`). Resolve them with `imageFor(path)` from `src/lib/images.ts` and render with Astro's `<Image>` (resized to WebP at build time, with `widths` + `sizes`). The React islands cannot use `<Image>`: pass them URLs optimised with `getImage()` from the page (see the home page and `ServicesShowcase`).
 
-**Analytics clicks**: put `data-capture="event_name"` (and optionally `data-capture-placement="…"`) on a link; the listener in `BaseLayout.astro` reports it to PostHog. Any `tel:` or `mailto:` link without it is still reported as `contact_phone_clicked` / `contact_email_clicked`. PostHog's "Kontakt" action combines these with `lead_submitted` and `contact_form_submitted`. posthog-js talks to `/ingest` on our own domain (`src/pages/ingest/[...path].ts` forwards to `PUBLIC_POSTHOG_HOST`, and `/ingest/static/*` to its assets host), so ad blockers don't drop events. Never `import posthog from 'posthog-js'`; use `capture()` from `src/lib/analytics.ts`, which loads PostHog on demand after the page is idle.
+**Analytics clicks**: put `data-capture="event_name"` (and optionally `data-capture-placement="…"`) on a link; the listener in `BaseLayout.astro` reports it to PostHog. Any `tel:` or `mailto:` link without it is still reported as `contact_phone_clicked` / `contact_email_clicked`. PostHog's "Kontakt" action combines these with `lead_submitted` and `contact_form_submitted`. posthog-js talks to `/ingest` on our own domain (`src/pages/ingest/[...path].ts` forwards to `PUBLIC_POSTHOG_HOST`, and `/ingest/static/*` to its assets host), so ad blockers don't drop events. Never `import posthog from 'posthog-js'`; use `capture()` from `src/lib/analytics.ts`, which loads PostHog on demand after the page is idle. Opening any page with `?intern=1` marks that browser as internal, and it then sends nothing to PostHog (`?intern=0` undoes it); use it on the owners' own devices.
 
 **Contact Form** (`src/components/ContactForm.tsx`):
 - Client-side form with file upload support
@@ -94,6 +94,7 @@ npm start                # Run the production server (node dist/server/entry.mjs
 - Includes a hidden `website` honeypot field for spam bots
 - Submits to `/api/contact` endpoint
 - Reports a funnel to PostHog: `contact_form_started` (first field touched), `contact_form_failed` (`reason`: `validation` with the field names, `attachments_too_large`, `server` with the status, or `network`) and `contact_form_submitted`; the server also sends `lead_submitted`. Never send what the customer typed
+- `lead_submitted` is sent the way posthog-js sends in cookieless mode (`$posthog_cookieless` with the visitor's IP, user agent, host and timezone), so PostHog gives it the same anonymous ID and session as the visit, and leads can be broken down by channel and landing page
 - Shows success/error messages from `siteText.contact.form`
 
 **Email System** (`src/pages/api/contact.ts`):
