@@ -383,7 +383,7 @@ export const siteText = {
                 id: 'linjerydding',
                 title: 'Linjerydding',
                 description: 'Linjerydding er rydding av vegetasjonen i traseen langs strømlinjer, jernbane og vei. Trær og greiner som vokser inn mot linjen kan gi strømbrudd, skade på anlegget og i verste fall brann, og et tre som faller over linjen må håndteres raskt og kontrollert. Vi rydder traseer for netteiere, entreprenører, kommuner og grunneiere, og har både klatrere, maskiner og flishugger til å ta jobben i krevende terreng.',
-                imageAlt: 'Linjerydding ved strømlinje med traktor og flishugger, og helikopter som strekker line over traseen',
+                imageAlt: 'Terrenggående maskin med kran frakter tømmer under linjerydding langs jernbanen',
                 intro: 'Rydding av traseer langs strømlinjer, jernbane og vei. Vi tar trærne som står for nær, og rydder opp etter oss.',
                 metaDescription: 'Linjerydding i Oslo, Akershus, Østfold og Buskerud. Vi rydder traseer langs strømlinjer, jernbane og vei, feller trær som står for nær, og kjører bort trevirket.',
                 details: [
