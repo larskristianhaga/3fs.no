@@ -24,7 +24,8 @@ const {brand} = colors
 const text = siteText.services
 const otherServices = text.items.filter((item) => item.id !== service.id)
 
-const title = `${service.title} i Oslo og Akershus`
+// Tjenester med «i» i navnet setter sin egen pageTitle, så tittelen ikke blir «… i vanskelig terreng i Oslo og Akershus»
+const title = 'pageTitle' in service ? service.pageTitle : `${service.title} i Oslo og Akershus`
 const name = service.title.toLowerCase()
 ---
 <BaseLayout

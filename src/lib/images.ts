@@ -16,9 +16,10 @@ export function imageFor(path: string): ImageMetadata {
 // that shows the same kind of job; drop in src/assets/images/tjenester/<id>.jpg and remove
 // the entry here to give the service its own picture.
 const borrowedServicePhoto: Record<string, string> = {
-    linjerydding: 'tomterydding',
+    linjerydding: '/images/tjenester/tomterydding.jpg',
+    'transport-vanskelig-terreng': '/images/om-oss/fugleperspektiv-maskiner-fra-tre.jpg',
 }
 
 export function serviceImagePath(id: string): string {
-    return `/images/tjenester/${borrowedServicePhoto[id] ?? id}.jpg`
+    return borrowedServicePhoto[id] ?? `/images/tjenester/${id}.jpg`
 }

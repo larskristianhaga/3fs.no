@@ -148,6 +148,11 @@ export const siteText = {
                     title: 'Linjerydding',
                     description: 'Rydding av traseer langs strømlinjer, jernbane og vei. Vi tar trærne som står for nær, flishugger kvisten og kjører bort trevirket.',
                 },
+                {
+                    id: 'transport-vanskelig-terreng',
+                    title: 'Transport i vanskelig terreng',
+                    description: 'Våre terrenggående maskiner, Malva 560 og Alstor 8x8, kommer fram der bilen må stå igjen, og frakter materialer, trevirke og utstyr i de vanskeligste områdene.',
+                },
             ],
         },
         insurance: {
@@ -405,6 +410,37 @@ export const siteText = {
                     {
                         question: 'Rydder dere opp etter dere?',
                         answer: 'Ja. Kvist og greiner flishugges på stedet, og stammene kjører vi bort. Ønsker grunneier å beholde veden eller flisen, legger vi den igjen.',
+                    },
+                ],
+            },
+            {
+                id: 'transport-vanskelig-terreng',
+                title: 'Transport i vanskelig terreng',
+                pageTitle: 'Transport i vanskelig terreng — Oslo og Akershus',
+                description: 'Vår Malva 560 og Alstor 8x8 er terrenggående maskiner som transporterer dine materialer eller andre ting i de vanskeligste områdene. Der bratte skråninger, trange passasjer mellom hus, bløt mark eller manglende kjørbar vei stopper vanlige kjøretøy, kommer maskinene fram og tar lasset med seg.',
+                imageAlt: 'Terrenggående maskin under et oppdrag i krevende terreng',
+                intro: 'Malva 560 og Alstor 8x8 kommer fram der bilen må stå igjen, og frakter materialer og trevirke i de vanskeligste områdene.',
+                metaDescription: 'Transport i vanskelig terreng i Oslo, Akershus, Østfold og Buskerud. Våre terrenggående maskiner, Malva 560 og Alstor 8x8, frakter materialer, trevirke og utstyr der vanlige kjøretøy ikke kommer fram.',
+                details: [
+                    'Maskinene er små, lette og bygget for skogsterreng, med drift på alle hjul. Det gjør at vi kommer fram i bratt, trangt og bløtt terreng, og at vi setter langt mindre spor i plen og mark enn tyngre kjøretøy ville gjort.',
+                    'Vi tar transporten både som en del av et trefellingsoppdrag og som en egen jobb. Trevirke, stubber og utstyr fraktes ut til nærmeste vei, og materialer, ved og utstyr kan like gjerne fraktes den andre veien, inn dit det skal brukes. På befaringen ser vi på adkomsten, underlaget og hellingen, og avtaler hvordan jobben løses.',
+                ],
+                faq: [
+                    {
+                        question: 'Hvilke maskiner bruker dere?',
+                        answer: 'Vi bruker en Malva 560 og en Alstor 8x8. Begge er små, terrenggående maskiner bygget for skogsterreng, og de tar med seg materialer, trevirke og utstyr dit vanlige kjøretøy ikke kommer fram.',
+                    },
+                    {
+                        question: 'Setter maskinene spor i plen og hage?',
+                        answer: 'Maskinene er lette og fordeler vekten på mange hjul, så de setter langt mindre spor enn tyngre kjøretøy. Vi ser på underlaget på befaringen og tilpasser kjøringen etter det.',
+                    },
+                    {
+                        question: 'Kan dere frakte materialer inn, og ikke bare trevirke ut?',
+                        answer: 'Ja. Maskinene frakter like gjerne materialer, ved og utstyr inn på eiendommen som de frakter trevirke ut, for eksempel til steder uten kjørbar vei fram.',
+                    },
+                    {
+                        question: 'Må jeg bestille transport i tillegg til trefelling?',
+                        answer: 'Nei. Er terrenget krevende, tar vi transporten med i pristilbudet på hele jobben. Transporten kan også bestilles som en egen jobb, for eksempel for trevirke som allerede ligger.',
                     },
                 ],
             },
