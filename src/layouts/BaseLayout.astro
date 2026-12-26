@@ -70,8 +70,11 @@ const {brand} = colors
         <meta name="publisher" content={siteName} />
         {noindex && <meta name="robots" content="noindex, follow" />}
         <link rel="canonical" href={canonical} />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        {/* Google only uses a favicon that is square and 48x48 or a multiple of it, so favicon.ico holds 16/32/48 and favicon-96x96.png is there as a plain PNG fallback */}
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
 
         <meta property="og:type" content={ogType} />
