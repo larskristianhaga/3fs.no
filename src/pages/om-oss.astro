@@ -82,6 +82,33 @@ const teamMembers = siteText.about.team.map((member, index) => ({
         </div>
     </section>
 
+    <section>
+        <div class={cn(styles.container, 'py-20 flex flex-col gap-10')}>
+            <div class="flex justify-between items-end gap-6 flex-wrap">
+                <h2 class={styles.sectionHeading}>{siteText.about.gallery.title}</h2>
+                <p class={cn('m-0 max-w-[44ch] text-[17px] leading-relaxed', brand.text.inkSoft)}>
+                    {siteText.about.gallery.intro}
+                </p>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {siteText.about.gallery.items.map((item) => (
+                    <li class={cn('relative aspect-[4/3] rounded-md overflow-hidden', brand.background.sandDark)}>
+                        <Image
+                            src={imageFor(item.image)}
+                            alt={item.alt}
+                            widths={[400, 700, 1000]}
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                            format="webp"
+                            quality={80}
+                            loading="lazy"
+                            class="absolute inset-0 w-full h-full object-cover"
+                        />
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <section class={cn(brand.background.ink, brand.text.cream)}>
         <div class={cn(styles.container, 'py-20 flex flex-col gap-6')}>
             <Eyebrow class={brand.text.ember}>{siteText.home.insurance.eyebrow}</Eyebrow>

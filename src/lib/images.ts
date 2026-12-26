@@ -12,13 +12,8 @@ export function imageFor(path: string): ImageMetadata {
     return image.default
 }
 
-// Photo used for a service, by its id. Services without a photo of their own borrow one
-// that shows the same kind of job; drop in src/assets/images/tjenester/<id>.jpg and remove
-// the entry here to give the service its own picture.
-const borrowedServicePhoto: Record<string, string> = {
-    linjerydding: 'tomterydding',
-}
-
+// Photo used for a service, by its id. Every service has one of its own in
+// src/assets/images/tjenester/<id>.jpg; a new service without a photo fails the build.
 export function serviceImagePath(id: string): string {
-    return `/images/tjenester/${borrowedServicePhoto[id] ?? id}.jpg`
+    return `/images/tjenester/${id}.jpg`
 }

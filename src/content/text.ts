@@ -326,7 +326,7 @@ export const siteText = {
                 id: 'beskjaering',
                 title: 'Beskjæring',
                 description: 'Beskjæring kan være en fin løsning om treet er større eller høyere enn du ønsker, eller hvis det hindrer utsikt eller sol. Store trær kan beskjæres, reduseres, formes eller toppes, alt ettersom hva du som kunde ønsker. Våre dyktige trefellere har alle gjennomført beskjæringskurs, og har kompetanse innen beskjæring av alle typer trær, hekker og andre buskvekster.',
-                imageAlt: 'Profesjonell beskjæring av tre',
+                imageAlt: 'Klatrer som beskjærer en grein høyt oppe i et stort løvtre',
                 intro: 'Fjerning av døde og tunge greiner, reduksjon og forming. Gir et sunnere tre og mer lys i hagen.',
                 metaDescription: 'Beskjæring av trær, hekker og busker i Oslo, Akershus, Østfold og Buskerud. Vi reduserer, former og topper trær som tar sol eller utsikt.',
                 details: [
@@ -378,7 +378,7 @@ export const siteText = {
                 id: 'linjerydding',
                 title: 'Linjerydding',
                 description: 'Linjerydding er rydding av vegetasjonen i traseen langs strømlinjer, jernbane og vei. Trær og greiner som vokser inn mot linjen kan gi strømbrudd, skade på anlegget og i verste fall brann, og et tre som faller over linjen må håndteres raskt og kontrollert. Vi rydder traseer for netteiere, entreprenører, kommuner og grunneiere, og har både klatrere, maskiner og flishugger til å ta jobben i krevende terreng.',
-                imageAlt: 'Linjerydding av trasé langs jernbane med maskiner og flishugger',
+                imageAlt: 'Linjerydding ved strømlinje med traktor og flishugger, og helikopter som strekker line over traseen',
                 intro: 'Rydding av traseer langs strømlinjer, jernbane og vei. Vi tar trærne som står for nær, og rydder opp etter oss.',
                 metaDescription: 'Linjerydding i Oslo, Akershus, Østfold og Buskerud. Vi rydder traseer langs strømlinjer, jernbane og vei, feller trær som står for nær, og kjører bort trevirket.',
                 details: [
@@ -484,6 +484,36 @@ export const siteText = {
                 role: 'Maskot',
             },
         ],
+        gallery: {
+            title: 'Fra jobbene våre',
+            intro: 'Bilder fra egne oppdrag — i hagen, i skogen og langs linjetraseene.',
+            items: [
+                {
+                    image: '/images/galleri/klatrer-tar-ned-tre-i-seksjoner.jpg',
+                    alt: 'Klatrer som tar ned et stort tre i seksjoner med tau',
+                },
+                {
+                    image: '/images/galleri/klatrer-ved-stromlinje.jpg',
+                    alt: 'Klatrer med motorsag i et tre som står tett inntil en strømlinje',
+                },
+                {
+                    image: '/images/galleri/utsikt-fra-tretopp-over-hytter.jpg',
+                    alt: 'Utsikt rett ned fra tretoppen over hyttene som treet står mellom',
+                },
+                {
+                    image: '/images/fugleperspektiv-toppen-av-tre-smalt.jpg',
+                    alt: 'Utsikt fra toppen av et tre ned mot kollegaen som tar imot på bakken',
+                },
+                {
+                    image: '/images/galleri/flishugging-pa-vinterfore.jpg',
+                    alt: 'Traktor med flishugger og lassbærer med tømmer på vinterføre',
+                },
+                {
+                    image: '/images/galleri/lassbaerer-i-bratt-terreng.jpg',
+                    alt: 'Lassbærer med last på vei gjennom bratt og steinete skogsterreng',
+                },
+            ],
+        },
         insurance: {
             buttonText: 'Se forsikringsbevis',
         },
