@@ -357,7 +357,7 @@ export const siteText = {
                 id: 'tomterydding',
                 title: 'Tomterydding',
                 description: 'I vår maskin- og utstyrspark har vi alt vi trenger for å effektivt klargjøre og rydde en eiendom for trær, busker og annen vegetasjon. Vi har lang erfaring med tomterydding for både private kunder, entreprenører og kommuner. Våre maskiner og utstyr er beregnet på både små og store områder, og vi kan håndtere arbeid i krevende og vanskelig terreng.',
-                imageAlt: 'Ryddet tomt med utsikt over fjorden, med hogstmaskin på stedet',
+                imageAlt: 'Ryddet skogsområde med stubber, stabler av tømmer og en trefeller som kapper en stamme',
                 intro: 'Klargjøring av tomt før bygging eller ny hage. Felling, fresing og rydding i ett og samme oppdrag.',
                 metaDescription: 'Tomterydding i Oslo, Akershus, Østfold og Buskerud for private, entreprenører og kommuner. Felling, stubbefresing, flishugging og bortkjøring i ett oppdrag.',
                 details: [
@@ -418,7 +418,7 @@ export const siteText = {
                 title: 'Transport i vanskelig terreng',
                 pageTitle: 'Transport i vanskelig terreng — Oslo og Akershus',
                 description: 'Vår Malwa 560 og Alstor 8x8 er terrenggående maskiner som transporterer dine materialer eller andre ting i de vanskeligste områdene. Der bratte skråninger, trange passasjer mellom hus, bløt mark eller manglende kjørbar vei stopper vanlige kjøretøy, kommer maskinene fram og tar lasset med seg.',
-                imageAlt: 'Malwa 560 med last på vei gjennom bratt og steinete skogsterreng',
+                imageAlt: 'Terrenggående maskin med last av materialer på en ryddet kolle med utsikt over fjorden',
                 intro: 'Malwa 560 og Alstor 8x8 kommer fram der bilen må stå igjen, og frakter materialer og trevirke i de vanskeligste områdene.',
                 metaDescription: 'Transport i vanskelig terreng i Oslo, Akershus, Østfold og Buskerud. Våre terrenggående maskiner, Malwa 560 og Alstor 8x8, frakter materialer, trevirke og utstyr der vanlige kjøretøy ikke kommer fram.',
                 details: [
