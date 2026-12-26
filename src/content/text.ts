@@ -549,6 +549,10 @@ export const siteText = {
                     alt: 'Traktor med flishugger og lassbærer med tømmer på vinterføre',
                 },
                 {
+                    image: '/images/galleri/malwa-560-med-materialer-i-bratt-terreng.jpg',
+                    alt: 'Malwa 560 med last av materialer på vei gjennom bratt og steinete skogsterreng',
+                },
+                {
                     image: '/images/fugleperspektiv-toppen-av-tre-smalt.jpg',
                     alt: 'Utsikt fra toppen av et tre ned mot kollegaen som tar imot på bakken',
                 },
