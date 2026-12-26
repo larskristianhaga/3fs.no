@@ -151,7 +151,7 @@ export const siteText = {
                 {
                     id: 'transport-vanskelig-terreng',
                     title: 'Transport i vanskelig terreng',
-                    description: 'Våre terrenggående maskiner, Malva 560 og Alstor 8x8, kommer fram der bilen må stå igjen, og frakter materialer, trevirke og utstyr i de vanskeligste områdene.',
+                    description: 'Våre terrenggående maskiner, Malwa 560 og Alstor 8x8, kommer fram der bilen må stå igjen, og frakter materialer, trevirke og utstyr i de vanskeligste områdene.',
                 },
             ],
         },
@@ -417,22 +417,22 @@ export const siteText = {
                 id: 'transport-vanskelig-terreng',
                 title: 'Transport i vanskelig terreng',
                 pageTitle: 'Transport i vanskelig terreng — Oslo og Akershus',
-                description: 'Vår Malva 560 og Alstor 8x8 er terrenggående maskiner som transporterer dine materialer eller andre ting i de vanskeligste områdene. Der bratte skråninger, trange passasjer mellom hus, bløt mark eller manglende kjørbar vei stopper vanlige kjøretøy, kommer maskinene fram og tar lasset med seg.',
+                description: 'Vår Malwa 560 og Alstor 8x8 er terrenggående maskiner som transporterer dine materialer eller andre ting i de vanskeligste områdene. Der bratte skråninger, trange passasjer mellom hus, bløt mark eller manglende kjørbar vei stopper vanlige kjøretøy, kommer maskinene fram og tar lasset med seg.',
                 imageAlt: 'Terrenggående maskin under et oppdrag i krevende terreng',
-                intro: 'Malva 560 og Alstor 8x8 kommer fram der bilen må stå igjen, og frakter materialer og trevirke i de vanskeligste områdene.',
-                metaDescription: 'Transport i vanskelig terreng i Oslo, Akershus, Østfold og Buskerud. Våre terrenggående maskiner, Malva 560 og Alstor 8x8, frakter materialer, trevirke og utstyr der vanlige kjøretøy ikke kommer fram.',
+                intro: 'Malwa 560 og Alstor 8x8 kommer fram der bilen må stå igjen, og frakter materialer og trevirke i de vanskeligste områdene.',
+                metaDescription: 'Transport i vanskelig terreng i Oslo, Akershus, Østfold og Buskerud. Våre terrenggående maskiner, Malwa 560 og Alstor 8x8, frakter materialer, trevirke og utstyr der vanlige kjøretøy ikke kommer fram.',
                 details: [
-                    'Maskinene er små, lette og bygget for skogsterreng, med drift på alle hjul. Det gjør at vi kommer fram i bratt, trangt og bløtt terreng, og at vi setter langt mindre spor i plen og mark enn tyngre kjøretøy ville gjort.',
-                    'Vi tar transporten både som en del av et trefellingsoppdrag og som en egen jobb. Trevirke, stubber og utstyr fraktes ut til nærmeste vei, og materialer, ved og utstyr kan like gjerne fraktes den andre veien, inn dit det skal brukes. På befaringen ser vi på adkomsten, underlaget og hellingen, og avtaler hvordan jobben løses.',
+                    'Vi tar transporten både som en del av et trefellingsoppdrag og som en egen jobb. Trevirke, stubber og utstyr fraktes ut til nærmeste vei, og materialer, ved og utstyr kan like gjerne fraktes den andre veien, inn dit det skal brukes.',
+                    'På befaringen ser vi på adkomsten, hellingen og hvor lasset skal, og avtaler hvordan jobben løses. Er du usikker på om vi kommer fram, send gjerne med et bilde av stedet når du tar kontakt.',
                 ],
                 faq: [
                     {
                         question: 'Hvilke maskiner bruker dere?',
-                        answer: 'Vi bruker en Malva 560 og en Alstor 8x8. Begge er små, terrenggående maskiner bygget for skogsterreng, og de tar med seg materialer, trevirke og utstyr dit vanlige kjøretøy ikke kommer fram.',
+                        answer: 'Vi bruker en Malwa 560 og en Alstor 8x8. Begge er terrenggående maskiner som tar med seg materialer, trevirke og utstyr dit vanlige kjøretøy ikke kommer fram.',
                     },
                     {
-                        question: 'Setter maskinene spor i plen og hage?',
-                        answer: 'Maskinene er lette og fordeler vekten på mange hjul, så de setter langt mindre spor enn tyngre kjøretøy. Vi ser på underlaget på befaringen og tilpasser kjøringen etter det.',
+                        question: 'Hva slags terreng kommer dere fram i?',
+                        answer: 'Bratte skråninger, trange passasjer mellom hus, bløt mark og steder uten kjørbar vei fram. Vi ser på adkomsten på befaringen, og er du usikker på forhånd, send gjerne et bilde av stedet.',
                     },
                     {
                         question: 'Kan dere frakte materialer inn, og ikke bare trevirke ut?',
