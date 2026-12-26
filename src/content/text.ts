@@ -541,6 +541,10 @@ export const siteText = {
                     alt: 'Rydding av trasé langs jernbane med flere maskiner og flishugger',
                 },
                 {
+                    image: '/images/galleri/linjerydding-med-helikopter.jpg',
+                    alt: 'Traktor med flishugger på linjerydding, med helikopter som strekker line over traseen',
+                },
+                {
                     image: '/images/galleri/flishugging-pa-vinterfore.jpg',
                     alt: 'Traktor med flishugger og lassbærer med tømmer på vinterføre',
                 },
