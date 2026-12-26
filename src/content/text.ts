@@ -374,7 +374,7 @@ export const siteText = {
 
     pricing: {
         title: 'Trefelling pris',
-        subtitle: 'Prisen avhenger av størrelse, antall trær og de lokale forholdene på stedet. Vi gir alltid gratis befaring og et tydelig pristilbud før vi starter.',
+        subtitle: 'Dette er kun priseksempler. Endelig pris er selvfølgelig avhengig av hvor mange trær og vanskelighetsgrad. Ta kontakt for gratis befaring.',
         ranges: [
             {
                 label: 'Små trær (ca. 4-6 meter)',
@@ -392,7 +392,7 @@ export const siteText = {
                 details: 'Krevende felling, ofte med klatring og seksjonering.',
             },
         ],
-        rangesNote: 'Prisene er utgangspunkt for ett tre under normale forhold. Endelig pris avtaler vi etter befaring, og den avhenger blant annet av hvor mange trær som skal felles og hvordan forholdene er på stedet. Skal flere trær felles i samme oppdrag, blir prisen per tre som regel lavere.',
+        rangesNote: 'Prisene er utgangspunkt for ett tre under normale forhold. Skal flere trær felles i samme oppdrag, blir prisen per tre som regel lavere.',
         factorsTitle: 'Hva påvirker prisen?',
         factors: [
             'Treets høyde, diameter og tilstand',
