@@ -413,7 +413,7 @@ export const siteText = {
 
     pricing: {
         title: 'Trefelling pris',
-        subtitle: 'Dette er kun priseksempler. Endelig pris er selvfølgelig avhengig av hvor mange trær og vanskelighetsgrad. Ta kontakt for gratis befaring.',
+        subtitle: 'Dette er kun priseksempler. Endelig pris er avhengig av hvor mange trær og vanskelighetsgrad. Ta kontakt for gratis befaring.',
         ranges: [
             {
                 label: 'Små trær (ca. 4-6 meter)',
