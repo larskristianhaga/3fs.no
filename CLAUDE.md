@@ -200,7 +200,8 @@ The contact form endpoint sends to `Rs3felling@gmail.com` (the `to` field in `sr
 
 ## Git Workflow
 
-- Committing and pushing directly to `main` is allowed. When asked to commit and push, do so directly on `main` — no feature branch or PR required.
+- Commit and push directly to `main`. No feature branch, no PR.
+- **Always push finished work to `main` without being asked.** When a task is done and verified (build passes), commit it and `git push origin main` as the last step — the user should never have to ask for the push.
 
 ## CI
 
