@@ -101,7 +101,10 @@ const teamMembers = siteText.about.team.map((member, index) => ({
                             format="webp"
                             quality={80}
                             loading="lazy"
-                            class="absolute inset-0 w-full h-full object-cover"
+                            class={cn(
+                                'absolute inset-0 w-full h-full object-cover',
+                                'position' in item ? item.position : 'object-center',
+                            )}
                         />
                     </li>
                 ))}

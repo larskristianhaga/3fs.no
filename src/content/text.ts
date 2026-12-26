@@ -529,20 +529,29 @@ export const siteText = {
                     alt: 'Klatrer som tar ned et stort tre i seksjoner med tau',
                 },
                 {
-                    image: '/images/galleri/klatrer-ved-stromlinje.jpg',
-                    alt: 'Klatrer med motorsag i et tre som står tett inntil en strømlinje',
-                },
-                {
-                    image: '/images/galleri/utsikt-fra-tretopp-over-hytter.jpg',
-                    alt: 'Utsikt rett ned fra tretoppen over hyttene som treet står mellom',
+                    image: '/images/galleri/linjerydding-med-helikopter.jpg',
+                    alt: 'Traktor med flishugger på linjerydding, med helikopter som strekker line over traseen',
                 },
                 {
                     image: '/images/galleri/linjerydding-langs-jernbane.jpg',
                     alt: 'Rydding av trasé langs jernbane med flere maskiner og flishugger',
                 },
                 {
-                    image: '/images/galleri/linjerydding-med-helikopter.jpg',
-                    alt: 'Traktor med flishugger på linjerydding, med helikopter som strekker line over traseen',
+                    image: '/images/galleri/klatrer-med-motorsag-i-tretopp.jpg',
+                    alt: 'Klatrer med motorsag høyt oppe i stammen på et stort løvtre',
+                    position: 'object-top',
+                },
+                {
+                    image: '/images/galleri/flishugging-i-granskog.jpg',
+                    alt: 'Traktor med flishugger som fyller tilhengeren med flis inne i granskogen',
+                },
+                {
+                    image: '/images/galleri/tommertransport-med-traktor-og-tilhenger.jpg',
+                    alt: 'Traktor med tømmerkran og fullastet tilhenger på vei ut av skogen',
+                },
+                {
+                    image: '/images/galleri/utsikt-fra-tretopp-over-hytter.jpg',
+                    alt: 'Utsikt rett ned fra tretoppen over hyttene som treet står mellom',
                 },
                 {
                     image: '/images/galleri/flishugging-pa-vinterfore.jpg',
@@ -553,8 +562,28 @@ export const siteText = {
                     alt: 'Malwa 560 med last av materialer på vei gjennom bratt og steinete skogsterreng',
                 },
                 {
+                    image: '/images/galleri/kranbil-lofter-trestamme-over-hus.jpg',
+                    alt: 'Kran som løfter en kløftet stammedel ut over hustakene, med motorsagen satt fra seg på stubben',
+                },
+                {
+                    image: '/images/galleri/flishugging-ved-anleggsvei-om-vinteren.jpg',
+                    alt: 'Flishugging langs en anleggsvei om vinteren, med kvisting for hånd ved siden av traktoren',
+                },
+                {
+                    image: '/images/galleri/ryddet-trase-med-gjerdemateriell.jpg',
+                    alt: 'Ryddet trasé over et høydedrag med gjerdemateriell lagt klart og utsikt mot fjorden',
+                },
+                {
+                    image: '/images/galleri/klatrer-ved-stromlinje.jpg',
+                    alt: 'Klatrer med motorsag i et tre som står tett inntil en strømlinje',
+                },
+                {
                     image: '/images/fugleperspektiv-toppen-av-tre-smalt.jpg',
                     alt: 'Utsikt fra toppen av et tre ned mot kollegaen som tar imot på bakken',
+                },
+                {
+                    image: '/images/galleri/transport-av-kompressor-og-gjerdemateriell.jpg',
+                    alt: 'Kompressor og gjerdemateriell fraktet inn i terrenget med skogsmaskin',
                 },
             ],
         },
