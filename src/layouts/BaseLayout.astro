@@ -74,6 +74,9 @@ const {brand} = colors
         <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
         <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+        {/* Gives Android the logo on the home screen, and colours the browser toolbar like the cream header */}
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="#f2eee4" />
         <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
 
         <meta property="og:type" content={ogType} />
