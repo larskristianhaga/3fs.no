@@ -1,6 +1,7 @@
 ---
 import HeroActions from '@/components/HeroActions.astro'
 import BreadcrumbSchema from '@/components/BreadcrumbSchema.astro'
+import Eyebrow from '@/components/Eyebrow.astro'
 import CtaBand from '@/components/CtaBand.astro'
 import PageHero from '@/components/PageHero.astro'
 import {colors} from '@/config/colors'
@@ -11,6 +12,7 @@ import {styles} from '@/lib/styles'
 import {cn} from '@/lib/utils'
 
 const {brand} = colors
+const {matchOffer} = siteText.pricing
 const lists = [
     {title: siteText.pricing.factorsTitle, items: siteText.pricing.factors},
     {title: siteText.pricing.examplesTitle, items: siteText.pricing.examples},
@@ -18,11 +20,11 @@ const lists = [
 ---
 <BaseLayout
     title="Trefelling pris | Hva koster trefelling i 2026?"
-    description="Se pris for trefelling med konkrete prisintervaller, faktorer og eksempeloppdrag i Oslo, Nordre Follo, Akershus og Østfold. Gratis befaring og pristilbud."
+    description="Se pris for trefelling med konkrete prisintervaller, faktorer og eksempeloppdrag i Oslo, Nordre Follo, Akershus og Østfold. Har du tilbud fra andre? Vi er ofte rimeligst. Gratis befaring og pristilbud."
     keywords="trefelling pris, hva koster trefelling, pris trefelling oslo, trefelling nordre follo, stubbefjerning pris"
     path="/trefelling-pris"
     ogTitle="Trefelling pris | Trefellingsspesialisten AS"
-    ogDescription="Prisguide for trefelling med eksempler og gratis befaring."
+    ogDescription="Prisguide for trefelling med eksempler og gratis befaring. Vi er ofte rimeligst på konkurrerende tilbud."
 >
     <BreadcrumbSchema
         items={[
@@ -46,6 +48,30 @@ const lists = [
             ))}
         </ul>
         <p class={cn('mt-6 mb-0 max-w-3xl', styles.body, brand.text.inkMuted)}>{siteText.pricing.rangesNote}</p>
+    </section>
+
+    <section class={cn(styles.container, 'pb-20')}>
+        <div class={cn(styles.card, 'p-8 sm:p-12 flex flex-col gap-6 border-t-4', brand.border.ember)}>
+            <Eyebrow>{matchOffer.eyebrow}</Eyebrow>
+            <h2 class={styles.subHeading}>{matchOffer.title}</h2>
+            <p class={cn(styles.lead, 'max-w-[65ch]')}>{matchOffer.text}</p>
+            <ul class="m-0 p-0 list-none flex flex-col gap-3">
+                {matchOffer.points.map((point) => (
+                    <li class="grid grid-cols-[22px_1fr] gap-3 items-start">
+                        <span class={cn('mt-2 w-2.5 h-2.5 rounded-full justify-self-center', brand.background.ember)} aria-hidden="true"></span>
+                        <span class={styles.body}>{point}</span>
+                    </li>
+                ))}
+            </ul>
+            <a
+                href="/kontakt-oss"
+                data-capture="contact_page_cta_clicked"
+                data-capture-placement="pricing_match_offer"
+                class={cn(styles.primaryButton, 'self-start')}
+            >
+                {matchOffer.ctaLabel}
+            </a>
+        </div>
     </section>
 
     <section class={brand.background.sand}>

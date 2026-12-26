@@ -449,7 +449,7 @@ export const siteText = {
 
     pricing: {
         title: 'Trefelling pris',
-        subtitle: 'Dette er kun priseksempler. Endelig pris er avhengig av hvor mange trær og vanskelighetsgrad. Ta kontakt for gratis befaring.',
+        subtitle: 'Dette er kun priseksempler. Endelig pris er avhengig av hvor mange trær og vanskelighetsgrad. Har du allerede fått tilbud fra noen andre? Send det til oss – vi legger oss ofte rimeligst. Ta kontakt for gratis befaring.',
         ranges: [
             {
                 label: 'Små trær (ca. 4-6 meter)',
@@ -468,6 +468,17 @@ export const siteText = {
             },
         ],
         rangesNote: 'Prisene er utgangspunkt for ett tre under normale forhold. Skal flere trær felles i samme oppdrag, blir prisen per tre som regel lavere.',
+        matchOffer: {
+            eyebrow: 'Konkurrerende tilbud',
+            title: 'Har du tilbud fra andre?',
+            text: 'Send oss tilbudet du har fått, så regner vi på den samme jobben. Vi er ofte rimeligst når vi måler oss mot konkurrerende tilbud, og du får uansett vite hva vi kan gjøre jobben for – helt uforpliktende.',
+            points: [
+                'Vi er et lite firma med lave faste kostnader, og det merkes på prisen.',
+                'Du får pris på nøyaktig samme jobb, så tilbudene er enkle å sammenligne.',
+                'Alt vi gir av pris er uforpliktende, og befaringen er gratis.',
+            ],
+            ctaLabel: 'Send oss tilbudet du har fått',
+        },
         factorsTitle: 'Hva påvirker prisen?',
         factors: [
             'Treets høyde, diameter og tilstand',
@@ -485,7 +496,7 @@ export const siteText = {
             'Indre Østfold: Felling av stor furu i trang passasje med opprydding: ca. 14 500 kr.',
         ],
         ctaTitle: 'Vil du ha nøyaktig pris?',
-        ctaText: 'Send oss bilder eller bestill gratis befaring. Du får et konkret og uforpliktende pristilbud.',
+        ctaText: 'Send oss bilder, eller tilbudet du har fått fra andre, så får du et konkret og uforpliktende pristilbud fra oss. Befaring er gratis.',
     },
 
     about: {

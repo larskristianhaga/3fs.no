@@ -34,6 +34,7 @@ export const colors = {
     border: {
       ink: 'border-ink',
       inkSubtle: 'border-ink/15',
+      ember: 'border-ember',
       cream: 'border-cream',
       creamSubtle: 'border-cream/15',
       field: 'border-field-border',
