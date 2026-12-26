@@ -229,7 +229,7 @@ export const siteText = {
                 faq: [
                     {
                         question: 'Hva koster trefelling?',
-                        answer: 'Prisen avhenger av treets høyde, diameter og tilstand, avstanden til hus, vei og ledninger, og hvor god tilgang det er for utstyr og bortkjøring. Vi kommer på gratis befaring og gir deg et uforpliktende pristilbud før arbeidet starter. I prisguiden vår finner du eksempler fra typiske oppdrag.',
+                        answer: 'Prisen avhenger av treets høyde, diameter og tilstand, hvor mange trær som skal felles, de lokale forholdene på stedet, avstanden til hus, vei og ledninger, og hvor god tilgang det er for utstyr og bortkjøring. Vi kommer på gratis befaring og gir deg et uforpliktende pristilbud før arbeidet starter. I prisguiden vår finner du eksempler fra typiske oppdrag.',
                     },
                     {
                         question: 'Kan dere felle trær som står vanskelig til?',
@@ -449,27 +449,30 @@ export const siteText = {
 
     pricing: {
         title: 'Trefelling pris',
-        subtitle: 'Pris avhenger av størrelse, plassering og tilgang. Vi gir alltid gratis befaring og et tydelig pristilbud.',
+        subtitle: 'Dette er kun priseksempler. Endelig pris er avhengig av hvor mange trær og vanskelighetsgrad. Ta kontakt for gratis befaring.',
         ranges: [
             {
                 label: 'Små trær (ca. 4-6 meter)',
-                price: 'Fra 3 000-5 000 kr',
+                price: 'Fra 1 000 kr',
                 details: 'Enkle forhold med god tilgang og få hindringer.',
             },
             {
-                label: 'Mellomstore trær (ca. 6-10 meter)',
-                price: 'Fra 5 000-10 000 kr',
+                label: 'Mellomstore trær (ca. 6-20 meter)',
+                price: 'Fra 2 000 kr',
                 details: 'Vanligvis behov for mer rigging og mer tid.',
             },
             {
-                label: 'Store trær (10+ meter)',
-                price: 'Fra 10 000-20 000+ kr',
+                label: 'Store trær (20+ meter)',
+                price: 'Fra 5 000 kr',
                 details: 'Krevende felling, ofte med klatring og seksjonering.',
             },
         ],
+        rangesNote: 'Prisene er utgangspunkt for ett tre under normale forhold. Skal flere trær felles i samme oppdrag, blir prisen per tre som regel lavere.',
         factorsTitle: 'Hva påvirker prisen?',
         factors: [
             'Treets høyde, diameter og tilstand',
+            'Hvor mange trær som skal felles i samme oppdrag',
+            'Lokale forhold på stedet: terreng, underlag, helling og plass rundt treet',
             'Avstand til hus, vei, ledninger og naboer',
             'Tilgang for utstyr og bortkjøring',
             'Behov for stubbefresing, flishugging og opprydding',
@@ -663,20 +666,23 @@ Ikke venter for lenge - syke trær kan bli farlige. Ta kontakt med oss i dag!`,
 GJENNOMSNITTLIG PRIS FOR TREFELLING I 2026
 
 For små trær (4-6 meter høyt):
-Fra 3000-5000 kr. Enkle forhold og lett tilgang = lavere pris.
+Fra 1000 kr. Enkle forhold og lett tilgang = lavere pris.
 
-For medium trær (6-10 meter høyt):
-Fra 5000-10000 kr. Krever mer utstyr og arbeid.
+For medium trær (6-20 meter høyt):
+Fra 2000 kr. Krever mer utstyr og arbeid.
 
-For store trær (10+ meter høyt):
-Fra 10000-20000+ kr. Kan kreve spesialutstyr og flere timers arbeid.
+For store trær (20+ meter høyt):
+Fra 5000 kr. Kan kreve spesialutstyr og flere timers arbeid.
 
-Disse er gjennomsnittsestimater. Din pris kan være høyere eller lavere basert på faktorene nedenfor.
+Dette er utgangspunkt for ett tre under normale forhold. Endelig pris avtaler vi etter befaring, og den avhenger blant annet av hvor mange trær som skal felles og hvordan de lokale forholdene er på stedet. Skal vi felle flere trær i samme oppdrag, blir prisen per tre som regel lavere.
 
 FAKTORER SOM PÅVIRKER PRISEN
 
 Treets størrelse og høyde
 Et større tre tar lengre tid og krever mer utstyr. Høyden påvirker risiko og hvor komplisert jobben er.
+
+Antall trær
+Skal flere trær felles i samme oppdrag, deler de på rigging og bortkjøring. Da blir prisen per tre som regel lavere enn for ett enkelt tre.
 
 Treets tilstand
 Et dårlig tre er lettere å felle enn et sunt. Et sikt tre har kanskje svakere struktur.
