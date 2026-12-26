@@ -352,7 +352,7 @@ export const siteText = {
                 id: 'tomterydding',
                 title: 'Tomterydding',
                 description: 'I vår maskin- og utstyrspark har vi alt vi trenger for å effektivt klargjøre og rydde en eiendom for trær, busker og annen vegetasjon. Vi har lang erfaring med tomterydding for både private kunder, entreprenører og kommuner. Våre maskiner og utstyr er beregnet på både små og store områder, og vi kan håndtere arbeid i krevende og vanskelig terreng.',
-                imageAlt: 'Tomterydding med moderne maskiner',
+                imageAlt: 'Ryddet tomt med utsikt over fjorden, med hogstmaskin på stedet',
                 intro: 'Klargjøring av tomt før bygging eller ny hage. Felling, fresing og rydding i ett og samme oppdrag.',
                 metaDescription: 'Tomterydding i Oslo, Akershus, Østfold og Buskerud for private, entreprenører og kommuner. Felling, stubbefresing, flishugging og bortkjøring i ett oppdrag.',
                 details: [
@@ -501,8 +501,8 @@ export const siteText = {
                     alt: 'Utsikt rett ned fra tretoppen over hyttene som treet står mellom',
                 },
                 {
-                    image: '/images/fugleperspektiv-toppen-av-tre-smalt.jpg',
-                    alt: 'Utsikt fra toppen av et tre ned mot kollegaen som tar imot på bakken',
+                    image: '/images/galleri/linjerydding-langs-jernbane.jpg',
+                    alt: 'Rydding av trasé langs jernbane med flere maskiner og flishugger',
                 },
                 {
                     image: '/images/galleri/flishugging-pa-vinterfore.jpg',
