@@ -143,6 +143,11 @@ export const siteText = {
                     title: 'Tomterydding',
                     description: 'Klargjøring av tomt før bygging eller ny hage. Felling, fresing og rydding i ett og samme oppdrag.',
                 },
+                {
+                    id: 'linjerydding',
+                    title: 'Linjerydding',
+                    description: 'Rydding av traseer langs strømlinjer, jernbane og vei. Vi tar trærne som står for nær, flishugger kvisten og kjører bort trevirket.',
+                },
             ],
         },
         insurance: {
@@ -366,6 +371,40 @@ export const siteText = {
                     {
                         question: 'Hvem gjør dere tomterydding for?',
                         answer: 'Vi har lang erfaring med tomterydding for private kunder, entreprenører og kommuner.',
+                    },
+                ],
+            },
+            {
+                id: 'linjerydding',
+                title: 'Linjerydding',
+                description: 'Linjerydding er rydding av vegetasjonen i traseen langs strømlinjer, jernbane og vei. Trær og greiner som vokser inn mot linjen kan gi strømbrudd, skade på anlegget og i verste fall brann, og et tre som faller over linjen må håndteres raskt og kontrollert. Vi rydder traseer for netteiere, entreprenører, kommuner og grunneiere, og har både klatrere, maskiner og flishugger til å ta jobben i krevende terreng.',
+                imageAlt: 'Linjerydding av trasé langs jernbane med maskiner og flishugger',
+                intro: 'Rydding av traseer langs strømlinjer, jernbane og vei. Vi tar trærne som står for nær, og rydder opp etter oss.',
+                metaDescription: 'Linjerydding i Oslo, Akershus, Østfold og Buskerud. Vi rydder traseer langs strømlinjer, jernbane og vei, feller trær som står for nær, og kjører bort trevirket.',
+                details: [
+                    'Vi feller og beskjærer trærne som står for nær linjen, fra bakken eller ved å klatre der plasseringen krever det. Står treet så trangt at det ikke kan felles rett ned, tar vi det ned i seksjoner eller styrer fallet med tau og vinsj. Arbeid nær spenningsførende linjer avklarer vi alltid med netteier eller baneeier før vi starter.',
+                    'Etter ryddingen hugger vi kvist og greiner til flis på stedet og kjører bort stammene, så traseen er ryddig og framkommelig når vi drar. Vi tar både enkeltoppdrag for grunneiere og lengre strekk for netteiere, entreprenører og kommuner.',
+                ],
+                faq: [
+                    {
+                        question: 'Hva er linjerydding?',
+                        answer: 'Linjerydding er rydding av vegetasjonen i traseen langs strømlinjer, jernbane og vei. Trær og greiner som vokser inn mot linjen fjernes, slik at de ikke gir strømbrudd, skade på anlegget eller brannfare.',
+                    },
+                    {
+                        question: 'Et tre har falt over strømlinjen — hva gjør jeg?',
+                        answer: 'Hold god avstand til både treet og linjen, og meld fra til netteieren din først. Vi tar jobben når netteier har gjort det trygt å arbeide ved linjen. Ring oss gjerne med en gang, så avtaler vi når vi kan komme.',
+                    },
+                    {
+                        question: 'Hvem gjør dere linjerydding for?',
+                        answer: 'Vi tar oppdrag både for netteiere, entreprenører og kommuner som skal rydde lengre strekk, og for grunneiere og borettslag med noen få trær som står for nær linjen inn til eiendommen.',
+                    },
+                    {
+                        question: 'Hvor nær linjen kan dere jobbe?',
+                        answer: 'Det avhenger av spenningen i linjen og hvilke sikkerhetsavstander som gjelder. Vi avklarer alltid med netteier før vi starter, og arbeid som krever at linjen kobles ut, planlegges sammen med dem.',
+                    },
+                    {
+                        question: 'Rydder dere opp etter dere?',
+                        answer: 'Ja. Kvist og greiner flishugges på stedet, og stammene kjører vi bort. Ønsker grunneier å beholde veden eller flisen, legger vi den igjen.',
                     },
                 ],
             },

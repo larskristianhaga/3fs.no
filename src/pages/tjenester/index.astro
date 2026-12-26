@@ -10,7 +10,7 @@ import {colors} from '@/config/colors'
 import {companyInfo} from '@/config/company'
 import {siteText} from '@/content/text'
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import {imageFor} from '@/lib/images'
+import {imageFor, serviceImagePath} from '@/lib/images'
 import {styles} from '@/lib/styles'
 import {cn} from '@/lib/utils'
 
@@ -48,7 +48,7 @@ const {brand} = colors
                 >
                     <div class={cn('relative aspect-[4/3] rounded-md overflow-hidden', brand.background.sandDark, index % 2 === 1 && 'lg:order-2')}>
                         <Image
-                            src={imageFor(`/images/tjenester/${service.id}.jpg`)}
+                            src={imageFor(serviceImagePath(service.id))}
                             alt={service.imageAlt || service.title}
                             widths={[640, 1000, 1240]}
                             sizes="(max-width: 1024px) 100vw, 620px"

@@ -11,7 +11,7 @@ import {colors} from '@/config/colors'
 import {companyInfo} from '@/config/company'
 import {siteText} from '@/content/text'
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import {imageFor} from '@/lib/images'
+import {imageFor, serviceImagePath} from '@/lib/images'
 import {styles} from '@/lib/styles'
 import {cn} from '@/lib/utils'
 
@@ -33,7 +33,7 @@ const name = service.title.toLowerCase()
     keywords={`${name}, ${name} oslo, ${name} akershus, ${name} østfold, ${name} buskerud, ${companyInfo.name}`}
     path={`/tjenester/${service.id}`}
     ogTitle={`${title} | ${companyInfo.name}`}
-    ogImage={`/images/tjenester/${service.id}.jpg`}
+    ogImage={serviceImagePath(service.id)}
     ogImageAlt={service.imageAlt}
 >
     <BreadcrumbSchema
@@ -58,7 +58,7 @@ const name = service.title.toLowerCase()
         <div class={cn('pt-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start', styles.ruleTop)}>
             <div class={cn('relative aspect-[4/3] rounded-md overflow-hidden', brand.background.sandDark)}>
                 <Image
-                    src={imageFor(`/images/tjenester/${service.id}.jpg`)}
+                    src={imageFor(serviceImagePath(service.id))}
                     alt={service.imageAlt}
                     widths={[640, 1000, 1240]}
                     sizes="(max-width: 1024px) 100vw, 620px"
