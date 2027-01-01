@@ -1,0 +1,47 @@
+name: "Supabase keep-alive"
+
+# Supabase pauses Free Plan projects that see too little database activity over a
+# 7-day window, so this runs a real query twice a week (max 4 days between runs).
+# Needs two repository secrets, SUPABASE_URL and SUPABASE_ANON_KEY, and a table to
+# read from: create a `keepalive` table with one row and an RLS policy that allows
+# `select` for the anon role. Override the table name with the KEEPALIVE_TABLE
+# repository variable.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 1,4'
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: "Query the database"
+    runs-on: ubuntu-26.04-arm
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      KEEPALIVE_TABLE: ${{ vars.KEEPALIVE_TABLE || 'keepalive' }}
+    steps:
+      - name: Select a row over the REST API
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::SUPABASE_URL and SUPABASE_ANON_KEY must be set as repository secrets"
+            exit 1
+          fi
+
+          # A select is what actually reaches Postgres; an open connection on its own
+          # does not count as activity
+          code=$(curl -s -o response.json -w '%{http_code}' --max-time 30 --retry 2 --retry-delay 10 \
+            "${SUPABASE_URL%/}/rest/v1/${KEEPALIVE_TABLE}?select=*&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" || true)
+
+          echo "$KEEPALIVE_TABLE -> $code"
+          cat response.json 2>/dev/null; echo
+
+          if [ "$code" != "200" ]; then
+            echo "::error::Keep-alive query returned $code"
+            exit 1
+          fi
