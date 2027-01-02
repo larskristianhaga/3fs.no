@@ -11,3 +11,9 @@ export function imageFor(path: string): ImageMetadata {
     }
     return image.default
 }
+
+// Photo used for a service, by its id. Every service has one of its own in
+// src/assets/images/tjenester/<id>.jpg; a new service without a photo fails the build.
+export function serviceImagePath(id: string): string {
+    return `/images/tjenester/${id}.jpg`
+}

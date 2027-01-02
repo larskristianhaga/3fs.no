@@ -23,7 +23,7 @@ const {brand} = colors
             <h2 class={styles.sectionHeading}>{title}</h2>
             <p class={cn('m-0 max-w-[50ch] text-lg leading-relaxed', brand.text.mist)}>{text}</p>
         </div>
-        <a href={href} class={cn(styles.primaryButton, 'self-start lg:self-auto')}>
+        <a href={href} data-capture="contact_page_cta_clicked" data-capture-placement="cta_band" class={cn(styles.primaryButton, 'self-start lg:self-auto')}>
             {label}
         </a>
     </div>

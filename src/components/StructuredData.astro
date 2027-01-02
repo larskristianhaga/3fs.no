@@ -1,6 +1,9 @@
 ---
 import {companyInfo} from '@/config/company'
 
+// Google wants an Organization logo of at least 112x112; icon-192.png is the company logo at 192x192
+const logoUrl = new URL('/icon-192.png', companyInfo.website).href
+
 const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -9,6 +12,12 @@ const structuredData = {
             "@id": `${companyInfo.website}#organization`,
             "name": companyInfo.name,
             "url": companyInfo.website,
+            "logo": {
+                "@type": "ImageObject",
+                "url": logoUrl,
+                "width": 192,
+                "height": 192
+            },
             "email": companyInfo.contact.email,
             "telephone": companyInfo.contact.phone.href,
             "identifier": {
@@ -23,6 +32,8 @@ const structuredData = {
             "name": companyInfo.name,
             "description": companyInfo.description,
             "url": companyInfo.website,
+            "image": logoUrl,
+            "logo": logoUrl,
             "telephone": companyInfo.contact.phone.href,
             "email": companyInfo.contact.email,
             "address": {

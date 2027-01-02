@@ -143,6 +143,16 @@ export const siteText = {
                     title: 'Tomterydding',
                     description: 'Klargjøring av tomt før bygging eller ny hage. Felling, fresing og rydding i ett og samme oppdrag.',
                 },
+                {
+                    id: 'linjerydding',
+                    title: 'Linjerydding',
+                    description: 'Rydding av traseer langs strømlinjer, jernbane og vei. Vi tar trærne som står for nær, flishugger kvisten og kjører bort trevirket.',
+                },
+                {
+                    id: 'transport-vanskelig-terreng',
+                    title: 'Transport i vanskelig terreng',
+                    description: 'Våre terrenggående maskiner, Malwa 560 og Alstor 8x8, kommer fram der bilen må stå igjen, og frakter materialer, trevirke og utstyr i de vanskeligste områdene.',
+                },
             ],
         },
         insurance: {
@@ -187,6 +197,8 @@ export const siteText = {
             description: 'Send noen linjer og gjerne et bilde. Vi tar kontakt for å avtale en uforpliktende befaring, og du får fastpris.',
             phoneLabel: 'Telefon',
             emailLabel: 'E-post',
+            copyEmail: 'Kopier',
+            emailCopied: 'Kopiert!',
             locationLabel: 'Adresse',
         },
     },
@@ -217,7 +229,7 @@ export const siteText = {
                 faq: [
                     {
                         question: 'Hva koster trefelling?',
-                        answer: 'Prisen avhenger av treets høyde, diameter og tilstand, avstanden til hus, vei og ledninger, og hvor god tilgang det er for utstyr og bortkjøring. Vi kommer på gratis befaring og gir deg et uforpliktende pristilbud før arbeidet starter. I prisguiden vår finner du eksempler fra typiske oppdrag.',
+                        answer: 'Prisen avhenger av treets høyde, diameter og tilstand, hvor mange trær som skal felles, de lokale forholdene på stedet, avstanden til hus, vei og ledninger, og hvor god tilgang det er for utstyr og bortkjøring. Vi kommer på gratis befaring og gir deg et uforpliktende pristilbud før arbeidet starter. I prisguiden vår finner du eksempler fra typiske oppdrag.',
                     },
                     {
                         question: 'Kan dere felle trær som står vanskelig til?',
@@ -319,7 +331,7 @@ export const siteText = {
                 id: 'beskjaering',
                 title: 'Beskjæring',
                 description: 'Beskjæring kan være en fin løsning om treet er større eller høyere enn du ønsker, eller hvis det hindrer utsikt eller sol. Store trær kan beskjæres, reduseres, formes eller toppes, alt ettersom hva du som kunde ønsker. Våre dyktige trefellere har alle gjennomført beskjæringskurs, og har kompetanse innen beskjæring av alle typer trær, hekker og andre buskvekster.',
-                imageAlt: 'Profesjonell beskjæring av tre',
+                imageAlt: 'Klatrer som beskjærer en grein høyt oppe i et stort løvtre',
                 intro: 'Fjerning av døde og tunge greiner, reduksjon og forming. Gir et sunnere tre og mer lys i hagen.',
                 metaDescription: 'Beskjæring av trær, hekker og busker i Oslo, Akershus, Østfold og Buskerud. Vi reduserer, former og topper trær som tar sol eller utsikt.',
                 details: [
@@ -345,7 +357,7 @@ export const siteText = {
                 id: 'tomterydding',
                 title: 'Tomterydding',
                 description: 'I vår maskin- og utstyrspark har vi alt vi trenger for å effektivt klargjøre og rydde en eiendom for trær, busker og annen vegetasjon. Vi har lang erfaring med tomterydding for både private kunder, entreprenører og kommuner. Våre maskiner og utstyr er beregnet på både små og store områder, og vi kan håndtere arbeid i krevende og vanskelig terreng.',
-                imageAlt: 'Tomterydding med moderne maskiner',
+                imageAlt: 'Ryddet skogsområde med stubber, stabler av tømmer og en trefeller som kapper en stamme',
                 intro: 'Klargjøring av tomt før bygging eller ny hage. Felling, fresing og rydding i ett og samme oppdrag.',
                 metaDescription: 'Tomterydding i Oslo, Akershus, Østfold og Buskerud for private, entreprenører og kommuner. Felling, stubbefresing, flishugging og bortkjøring i ett oppdrag.',
                 details: [
@@ -367,32 +379,111 @@ export const siteText = {
                     },
                 ],
             },
+            {
+                id: 'linjerydding',
+                title: 'Linjerydding',
+                description: 'Linjerydding er rydding av vegetasjonen i traseen langs strømlinjer, jernbane og vei. Trær og greiner som vokser inn mot linjen kan gi strømbrudd, skade på anlegget og i verste fall brann, og et tre som faller over linjen må håndteres raskt og kontrollert. Vi rydder traseer for netteiere, entreprenører, kommuner og grunneiere, og har både klatrere, maskiner og flishugger til å ta jobben i krevende terreng.',
+                imageAlt: 'Terrenggående maskin med kran frakter tømmer under linjerydding langs jernbanen',
+                intro: 'Rydding av traseer langs strømlinjer, jernbane og vei. Vi tar trærne som står for nær, og rydder opp etter oss.',
+                metaDescription: 'Linjerydding i Oslo, Akershus, Østfold og Buskerud. Vi rydder traseer langs strømlinjer, jernbane og vei, feller trær som står for nær, og kjører bort trevirket.',
+                details: [
+                    'Vi feller og beskjærer trærne som står for nær linjen, fra bakken eller ved å klatre der plasseringen krever det. Står treet så trangt at det ikke kan felles rett ned, tar vi det ned i seksjoner eller styrer fallet med tau og vinsj. Arbeid nær spenningsførende linjer avklarer vi alltid med netteier eller baneeier før vi starter.',
+                    'Etter ryddingen hugger vi kvist og greiner til flis på stedet og kjører bort stammene, så traseen er ryddig og framkommelig når vi drar. Vi tar både enkeltoppdrag for grunneiere og lengre strekk for netteiere, entreprenører og kommuner.',
+                ],
+                faq: [
+                    {
+                        question: 'Hva er linjerydding?',
+                        answer: 'Linjerydding er rydding av vegetasjonen i traseen langs strømlinjer, jernbane og vei. Trær og greiner som vokser inn mot linjen fjernes, slik at de ikke gir strømbrudd, skade på anlegget eller brannfare.',
+                    },
+                    {
+                        question: 'Et tre har falt over strømlinjen — hva gjør jeg?',
+                        answer: 'Hold god avstand til både treet og linjen, og meld fra til netteieren din først. Vi tar jobben når netteier har gjort det trygt å arbeide ved linjen. Ring oss gjerne med en gang, så avtaler vi når vi kan komme.',
+                    },
+                    {
+                        question: 'Hvem gjør dere linjerydding for?',
+                        answer: 'Vi tar oppdrag både for netteiere, entreprenører og kommuner som skal rydde lengre strekk, og for grunneiere og borettslag med noen få trær som står for nær linjen inn til eiendommen.',
+                    },
+                    {
+                        question: 'Hvor nær linjen kan dere jobbe?',
+                        answer: 'Det avhenger av spenningen i linjen og hvilke sikkerhetsavstander som gjelder. Vi avklarer alltid med netteier før vi starter, og arbeid som krever at linjen kobles ut, planlegges sammen med dem.',
+                    },
+                    {
+                        question: 'Rydder dere opp etter dere?',
+                        answer: 'Ja. Kvist og greiner flishugges på stedet, og stammene kjører vi bort. Ønsker grunneier å beholde veden eller flisen, legger vi den igjen.',
+                    },
+                ],
+            },
+            {
+                id: 'transport-vanskelig-terreng',
+                title: 'Transport i vanskelig terreng',
+                pageTitle: 'Transport i vanskelig terreng — Oslo og Akershus',
+                description: 'Vår Malwa 560 og Alstor 8x8 er terrenggående maskiner som transporterer dine materialer eller andre ting i de vanskeligste områdene. Der bratte skråninger, trange passasjer mellom hus, bløt mark eller manglende kjørbar vei stopper vanlige kjøretøy, kommer maskinene fram og tar lasset med seg.',
+                imageAlt: 'Terrenggående maskin med last av materialer på en ryddet kolle med utsikt over fjorden',
+                intro: 'Malwa 560 og Alstor 8x8 kommer fram der bilen må stå igjen, og frakter materialer og trevirke i de vanskeligste områdene.',
+                metaDescription: 'Transport i vanskelig terreng i Oslo, Akershus, Østfold og Buskerud. Våre terrenggående maskiner, Malwa 560 og Alstor 8x8, frakter materialer, trevirke og utstyr der vanlige kjøretøy ikke kommer fram.',
+                details: [
+                    'Vi tar transporten både som en del av et trefellingsoppdrag og som en egen jobb. Trevirke, stubber og utstyr fraktes ut til nærmeste vei, og materialer, ved og utstyr kan like gjerne fraktes den andre veien, inn dit det skal brukes.',
+                    'På befaringen ser vi på adkomsten, hellingen og hvor lasset skal, og avtaler hvordan jobben løses. Er du usikker på om vi kommer fram, send gjerne med et bilde av stedet når du tar kontakt.',
+                ],
+                faq: [
+                    {
+                        question: 'Hvilke maskiner bruker dere?',
+                        answer: 'Vi bruker en Malwa 560 og en Alstor 8x8. Begge er terrenggående maskiner som tar med seg materialer, trevirke og utstyr dit vanlige kjøretøy ikke kommer fram.',
+                    },
+                    {
+                        question: 'Hva slags terreng kommer dere fram i?',
+                        answer: 'Bratte skråninger, trange passasjer mellom hus, bløt mark og steder uten kjørbar vei fram. Vi ser på adkomsten på befaringen, og er du usikker på forhånd, send gjerne et bilde av stedet.',
+                    },
+                    {
+                        question: 'Kan dere frakte materialer inn, og ikke bare trevirke ut?',
+                        answer: 'Ja. Maskinene frakter like gjerne materialer, ved og utstyr inn på eiendommen som de frakter trevirke ut, for eksempel til steder uten kjørbar vei fram.',
+                    },
+                    {
+                        question: 'Må jeg bestille transport i tillegg til trefelling?',
+                        answer: 'Nei. Er terrenget krevende, tar vi transporten med i pristilbudet på hele jobben. Transporten kan også bestilles som en egen jobb, for eksempel for trevirke som allerede ligger.',
+                    },
+                ],
+            },
         ],
     },
 
     pricing: {
         title: 'Trefelling pris',
-        subtitle: 'Pris avhenger av størrelse, plassering og tilgang. Vi gir alltid gratis befaring og et tydelig pristilbud.',
+        subtitle: 'Dette er kun priseksempler. Endelig pris er avhengig av hvor mange trær og vanskelighetsgrad. Har du allerede fått tilbud fra noen andre? Send det til oss – vi legger oss ofte rimeligst. Ta kontakt for gratis befaring.',
         ranges: [
             {
                 label: 'Små trær (ca. 4-6 meter)',
-                price: 'Fra 3 000-5 000 kr',
+                price: 'Fra 1 000 kr',
                 details: 'Enkle forhold med god tilgang og få hindringer.',
             },
             {
-                label: 'Mellomstore trær (ca. 6-10 meter)',
-                price: 'Fra 5 000-10 000 kr',
+                label: 'Mellomstore trær (ca. 6-20 meter)',
+                price: 'Fra 2 000 kr',
                 details: 'Vanligvis behov for mer rigging og mer tid.',
             },
             {
-                label: 'Store trær (10+ meter)',
-                price: 'Fra 10 000-20 000+ kr',
+                label: 'Store trær (20+ meter)',
+                price: 'Fra 5 000 kr',
                 details: 'Krevende felling, ofte med klatring og seksjonering.',
             },
         ],
+        rangesNote: 'Prisene er utgangspunkt for ett tre under normale forhold. Skal flere trær felles i samme oppdrag, blir prisen per tre som regel lavere.',
+        matchOffer: {
+            eyebrow: 'Konkurrerende tilbud',
+            title: 'Har du tilbud fra andre?',
+            text: 'Send oss tilbudet du har fått, så regner vi på den samme jobben. Vi er ofte rimeligst når vi måler oss mot konkurrerende tilbud, og du får uansett vite hva vi kan gjøre jobben for – helt uforpliktende.',
+            points: [
+                'Vi er et lite firma med lave faste kostnader, og det merkes på prisen.',
+                'Du får pris på nøyaktig samme jobb, så tilbudene er enkle å sammenligne.',
+                'Alt vi gir av pris er uforpliktende, og befaringen er gratis.',
+            ],
+            ctaLabel: 'Send oss tilbudet du har fått',
+        },
         factorsTitle: 'Hva påvirker prisen?',
         factors: [
             'Treets høyde, diameter og tilstand',
+            'Hvor mange trær som skal felles i samme oppdrag',
+            'Lokale forhold på stedet: terreng, underlag, helling og plass rundt treet',
             'Avstand til hus, vei, ledninger og naboer',
             'Tilgang for utstyr og bortkjøring',
             'Behov for stubbefresing, flishugging og opprydding',
@@ -405,7 +496,7 @@ export const siteText = {
             'Indre Østfold: Felling av stor furu i trang passasje med opprydding: ca. 14 500 kr.',
         ],
         ctaTitle: 'Vil du ha nøyaktig pris?',
-        ctaText: 'Send oss bilder eller bestill gratis befaring. Du får et konkret og uforpliktende pristilbud.',
+        ctaText: 'Send oss bilder, eller tilbudet du har fått fra andre, så får du et konkret og uforpliktende pristilbud fra oss. Befaring er gratis.',
     },
 
     about: {
@@ -440,6 +531,73 @@ export const siteText = {
                 role: 'Maskot',
             },
         ],
+        gallery: {
+            title: 'Fra jobbene våre',
+            intro: 'Bilder fra egne oppdrag — i hagen, i skogen og langs linjetraseene.',
+            items: [
+                {
+                    image: '/images/galleri/klatrer-tar-ned-tre-i-seksjoner.jpg',
+                    alt: 'Klatrer som tar ned et stort tre i seksjoner med tau',
+                },
+                {
+                    image: '/images/galleri/linjerydding-med-helikopter.jpg',
+                    alt: 'Traktor med flishugger på linjerydding, med helikopter som strekker line over traseen',
+                },
+                {
+                    image: '/images/galleri/linjerydding-langs-jernbane.jpg',
+                    alt: 'Rydding av trasé langs jernbane med flere maskiner og flishugger',
+                },
+                {
+                    image: '/images/galleri/klatrer-med-motorsag-i-tretopp.jpg',
+                    alt: 'Klatrer med motorsag høyt oppe i stammen på et stort løvtre',
+                    position: 'object-top',
+                },
+                {
+                    image: '/images/galleri/flishugging-i-granskog.jpg',
+                    alt: 'Traktor med flishugger som fyller tilhengeren med flis inne i granskogen',
+                },
+                {
+                    image: '/images/galleri/tommertransport-med-traktor-og-tilhenger.jpg',
+                    alt: 'Traktor med tømmerkran og fullastet tilhenger på vei ut av skogen',
+                },
+                {
+                    image: '/images/galleri/utsikt-fra-tretopp-over-hytter.jpg',
+                    alt: 'Utsikt rett ned fra tretoppen over hyttene som treet står mellom',
+                },
+                {
+                    image: '/images/galleri/flishugging-pa-vinterfore.jpg',
+                    alt: 'Traktor med flishugger og lassbærer med tømmer på vinterføre',
+                },
+                {
+                    image: '/images/galleri/malwa-560-med-materialer-i-bratt-terreng.jpg',
+                    alt: 'Malwa 560 med last av materialer på vei gjennom bratt og steinete skogsterreng',
+                },
+                {
+                    image: '/images/galleri/kranbil-lofter-trestamme-over-hus.jpg',
+                    alt: 'Kran som løfter en kløftet stammedel ut over hustakene, med motorsagen satt fra seg på stubben',
+                },
+                {
+                    image: '/images/galleri/flishugging-ved-anleggsvei-om-vinteren.jpg',
+                    alt: 'Flishugging langs en anleggsvei om vinteren, med kvisting for hånd ved siden av traktoren',
+                },
+                {
+                    image: '/images/galleri/ryddet-trase-med-gjerdemateriell.jpg',
+                    alt: 'Ryddet trasé over et høydedrag med gjerdemateriell lagt klart og utsikt mot fjorden',
+                },
+                {
+                    image: '/images/galleri/klatrer-ved-stromlinje.jpg',
+                    alt: 'Klatrer med motorsag i et tre som står tett inntil en strømlinje',
+                },
+                {
+                    image: '/images/fugleperspektiv-toppen-av-tre-smalt.jpg',
+                    alt: 'Utsikt fra toppen av et tre ned mot kollegaen som tar imot på bakken',
+                },
+                {
+                    image: '/images/galleri/transport-av-kompressor-og-gjerdemateriell.jpg',
+                    alt: 'Kompressor og gjerdemateriell fraktet inn i terrenget med skogsmaskin',
+                },
+            ],
+        },
         insurance: {
             buttonText: 'Se forsikringsbevis',
         },
@@ -586,20 +744,23 @@ Ikke venter for lenge - syke trær kan bli farlige. Ta kontakt med oss i dag!`,
 GJENNOMSNITTLIG PRIS FOR TREFELLING I 2026
 
 For små trær (4-6 meter høyt):
-Fra 3000-5000 kr. Enkle forhold og lett tilgang = lavere pris.
+Fra 1000 kr. Enkle forhold og lett tilgang = lavere pris.
 
-For medium trær (6-10 meter høyt):
-Fra 5000-10000 kr. Krever mer utstyr og arbeid.
+For medium trær (6-20 meter høyt):
+Fra 2000 kr. Krever mer utstyr og arbeid.
 
-For store trær (10+ meter høyt):
-Fra 10000-20000+ kr. Kan kreve spesialutstyr og flere timers arbeid.
+For store trær (20+ meter høyt):
+Fra 5000 kr. Kan kreve spesialutstyr og flere timers arbeid.
 
-Disse er gjennomsnittsestimater. Din pris kan være høyere eller lavere basert på faktorene nedenfor.
+Dette er utgangspunkt for ett tre under normale forhold. Endelig pris avtaler vi etter befaring, og den avhenger blant annet av hvor mange trær som skal felles og hvordan de lokale forholdene er på stedet. Skal vi felle flere trær i samme oppdrag, blir prisen per tre som regel lavere.
 
 FAKTORER SOM PÅVIRKER PRISEN
 
 Treets størrelse og høyde
 Et større tre tar lengre tid og krever mer utstyr. Høyden påvirker risiko og hvor komplisert jobben er.
+
+Antall trær
+Skal flere trær felles i samme oppdrag, deler de på rigging og bortkjøring. Da blir prisen per tre som regel lavere enn for ett enkelt tre.
 
 Treets tilstand
 Et dårlig tre er lettere å felle enn et sunt. Et sikt tre har kanskje svakere struktur.

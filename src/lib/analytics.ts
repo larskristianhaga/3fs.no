@@ -5,11 +5,27 @@ const host = import.meta.env.PUBLIC_POSTHOG_HOST
 
 let client: Promise<PostHog> | null = null
 
+// Our own visits would skew the small numbers this site has. Opening any page with ?intern=1 marks this browser
+// as internal (?intern=0 undoes it), and it then sends nothing to PostHog. The visitor asks for this themselves,
+// so storing the choice needs no consent.
+const internalKey = '3fs-internal'
+
+function isInternal(): boolean {
+    try {
+        const flag = new URLSearchParams(location.search).get('intern')
+        if (flag === '1') localStorage.setItem(internalKey, '1')
+        if (flag === '0') localStorage.removeItem(internalKey)
+        return localStorage.getItem(internalKey) === '1'
+    } catch {
+        return false
+    }
+}
+
 // posthog-js (plus its core-js polyfills) is ~100 KB gzipped, so it is imported on demand
 // instead of shipping in the bundle every page needs before it can render
 export function loadPostHog(): Promise<PostHog> | null {
     // PostHog is optional: without a token (e.g. a fresh local checkout) analytics are skipped
-    if (!projectToken || !host) {
+    if (!projectToken || !host || isInternal()) {
         return null
     }
 

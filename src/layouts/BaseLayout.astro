@@ -60,6 +60,8 @@ const {brand} = colors
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        {/* iOS Safari would otherwise wrap phone numbers and emails in links before React hydrates; the explicit tel:/mailto: links are unaffected */}
+        <meta name="format-detection" content="telephone=no, email=no" />
         <title>{documentTitle}</title>
         <meta name="description" content={description} />
         <meta name="keywords" content={keywords} />
@@ -68,8 +70,13 @@ const {brand} = colors
         <meta name="publisher" content={siteName} />
         {noindex && <meta name="robots" content="noindex, follow" />}
         <link rel="canonical" href={canonical} />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        {/* All icons are the company logo (src/assets/images/logo.png). Google only uses a favicon that is square and 48x48 or a multiple of it, so favicon.ico holds 16/32/48 and favicon-96x96.png is there as a plain PNG fallback */}
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+        <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+        {/* Gives Android the logo on the home screen, and colours the browser toolbar like the cream header */}
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="#f2eee4" />
         <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
 
         <meta property="og:type" content={ogType} />
@@ -104,8 +111,22 @@ const {brand} = colors
 
             // Links mark the event they report with data-capture, so no page needs its own click handler.
             // Phone and email links report themselves even without it, since they are the main way customers get in touch.
-            document.addEventListener('click', (event) => {
+            document.addEventListener('click', async (event) => {
                 const target = event.target as Element
+                // "Copy" buttons next to the email address (footer and contact details)
+                const copyButton = target.closest<HTMLButtonElement>('[data-copy-email]')
+                if (copyButton) {
+                    try {
+                        await navigator.clipboard.writeText(copyButton.dataset.copyEmail!)
+                    } catch {
+                        return
+                    }
+                    capture('contact_email_copied', {placement: copyButton.dataset.capturePlacement})
+                    const label = copyButton.textContent
+                    copyButton.textContent = copyButton.dataset.copiedLabel!
+                    setTimeout(() => { copyButton.textContent = label }, 2000)
+                    return
+                }
                 const element = target.closest<HTMLElement>('[data-capture]')
                 if (element) {
                     const placement = element.dataset.capturePlacement

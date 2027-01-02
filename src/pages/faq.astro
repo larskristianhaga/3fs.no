@@ -1,4 +1,5 @@
 ---
+import HeroActions from '@/components/HeroActions.astro'
 import CtaBand from '@/components/CtaBand.astro'
 import FAQSchema from '@/components/FAQSchema.astro'
 import PageHero from '@/components/PageHero.astro'
@@ -20,7 +21,9 @@ const {brand} = colors
 >
     <FAQSchema questions={siteText.faq.questions} />
 
-    <PageHero title={siteText.faq.title} intro={siteText.faq.subtitle} />
+    <PageHero title={siteText.faq.title} intro={siteText.faq.subtitle}>
+        <HeroActions placement="faq_hero" />
+    </PageHero>
 
     <section class={cn(styles.container, 'pb-20')}>
         <ul class={cn('max-w-[880px] flex flex-col', styles.ruleTop)}>
