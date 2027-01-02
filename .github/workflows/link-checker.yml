@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - name: Check for broken links
-        uses: ruzickap/action-my-broken-link-checker@3b36260d7a29872f763d2774e460f1d2cd79c5f3 # 3.1.4
+        uses: ruzickap/action-my-broken-link-checker@900d125c9e235c5c70a97ba61ae05d23e4fd3a9d # 3.1.5
         with:
           url: ${{ vars.SITE_URL }}
           cmd_params: "--max-connections=1 --buffer-size=8192 --header='User-Agent:muffet' --timeout=30 --verbose --color=always"
